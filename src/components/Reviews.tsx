@@ -1,51 +1,50 @@
-"use client";
-import { Users, Star } from "lucide-react";
+import { Star, Users } from "lucide-react";
 
 export default function Reviews() {
-  // Renderiza 4 estrelas cheias e 1 estrela cortada com preenchimento exato de 82%
-  const renderEstrelas = () => {
-    return (
-      <div className="flex gap-1 justify-center">
-        {[...Array(4)].map((_, i) => (
-          <Star key={i} size={36} fill="#FACC15" stroke="#000000" strokeWidth={3} className="shrink-0" />
-        ))}
-        {/* Estrela Parcialmente Preenchida (82%) usando máscara SVG nativa */}
-        <div className="relative inline-block w-[36px] h-[36px] shrink-0">
-          <Star size={36} fill="#E4E4E7" stroke="#000000" strokeWidth={3} className="absolute top-0 left-0" />
-          <div className="absolute top-0 left-0 overflow-hidden w-[82%]">
-            <Star size={36} fill="#FACC15" stroke="#000000" strokeWidth={3} className="max-w-none" />
-          </div>
-        </div>
-      </div>
-    );
-  };
-
   return (
-    <section className="py-24 px-6 bg-black border-b-8 border-black text-white">
-      <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-12">
+    <section id="reviews" className="relative py-32 px-6 border-b-8 border-black overflow-hidden flex items-center min-h-[80vh]">
+      
+      {/* BACKGROUND COM EFEITO PARALLAX */}
+      <div 
+        className="absolute inset-0 z-0 bg-fixed bg-cover bg-center"
+        style={{ backgroundImage: "url('/public/pexels-introspectivedsgn-4065806.jpg')" }}
+      ></div>
+      
+      {/* OVERLAY ESCURO PARA LEITURA */}
+      <div className="absolute inset-0 z-10 bg-black/85"></div>
+
+      {/* CONTEÚDO */}
+      <div className="relative z-20 max-w-7xl mx-auto flex flex-col items-center text-center">
         
-        {/* BLOCO DA NOTA GIGANTE */}
-        <div className="card-brutal bg-white p-8 rounded-2xl flex flex-col items-center justify-center text-center w-full lg:w-96 shrink-0 border-4 border-black shadow-[8px_8px_0px_0px_rgba(255,204,0,1)] text-black">
-          <span className="text-7xl font-black tracking-tighter leading-none mb-2">4.82</span>
-          {renderEstrelas()}
-          <span className="font-black uppercase tracking-wider text-xs mt-4 text-gray-500 bg-gray-100 border-2 border-black px-3 py-1 rounded-full">
-            Avaliação de Usuários
-          </span>
+        {/* BADGE ARREDONDADO (Pílula) */}
+        <div className="inline-flex items-center gap-2 bg-yellow-400 text-black font-black text-xs uppercase tracking-widest px-6 py-2.5 border-2 border-yellow-400 rounded-full mb-10 shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]">
+          <Users size={16} /> Comunidade Ativa
         </div>
 
-        {/* TEXTO DE IMPACTO DA COMUNIDADE */}
-        <div className="flex-1 text-center lg:text-left space-y-6">
-          <div className="inline-flex items-center gap-2 bg-yellow-400 text-black border-4 border-yellow-400 font-black text-xs uppercase tracking-widest px-4 py-1.5 shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]">
-            <Users size={16} className="text-black" /> Comunidade Ativa
+        {/* TÍTULO GIGANTE */}
+        <h2 className="text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter text-white mb-8 leading-[0.9] drop-shadow-2xl">
+          Mais de 12.000 músicos <br className="hidden md:block" />
+          <span className="text-yellow-400">deixaram o papel para trás.</span>
+        </h2>
+
+        {/* SUBTÍTULO */}
+        <p className="text-lg md:text-2xl font-bold text-gray-300 max-w-4xl leading-relaxed mb-16 drop-shadow-md">
+          De estudantes de música a grandes produções e espetáculos. O CANTA.PRO é o padrão de palco para quem cansou de carregar pastas pesadas, esquecer arranjos de última hora ou errar a letra sob os holofotes.
+        </p>
+
+        {/* CARD DE AVALIAÇÃO BRUTALISTA FLUTUANTE */}
+        <div className="bg-white border-4 border-black rounded-3xl p-8 flex flex-col items-center shadow-[12px_12px_0px_0px_rgba(250,204,21,1)] hover:-translate-y-2 transition-transform duration-300 max-w-sm mx-auto rotate-1">
+          <div className="text-7xl font-black tracking-tighter text-black mb-2">4.82</div>
+          <div className="flex gap-2 text-yellow-400 mb-6 drop-shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+            <Star size={32} fill="currentColor" />
+            <Star size={32} fill="currentColor" />
+            <Star size={32} fill="currentColor" />
+            <Star size={32} fill="currentColor" />
+            <Star size={32} fill="currentColor" />
           </div>
-          
-          <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter leading-none text-white">
-            Mais de 12.000 Músicos <br />Já Deixaram o Papel Para Trás.
-          </h2>
-          
-          <p className="text-lg md:text-xl font-bold text-gray-300 max-w-2xl leading-relaxed">
-            De estudantes de música a grandes produções e espetáculos. O CANTA.PRO é o padrão de palco para quem cansou de carregar pastas pesadas, esquecer arranjos de última hora ou errar a letra sob os holofotes.
-          </p>
+          <div className="inline-block bg-gray-100 text-black font-black text-[10px] md:text-xs uppercase tracking-widest px-5 py-2.5 border-2 border-black rounded-full">
+            Avaliação de Usuários
+          </div>
         </div>
 
       </div>
