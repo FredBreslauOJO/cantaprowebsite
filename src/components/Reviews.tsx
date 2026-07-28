@@ -7,7 +7,7 @@ export default function Reviews() {
       {/* BACKGROUND COM EFEITO PARALLAX */}
       <div 
         className="absolute inset-0 z-0 bg-fixed bg-cover bg-center"
-        style={{ backgroundImage: "url('/public/pexels-introspectivedsgn-4065806.jpg')" }}
+        style={{ backgroundImage: "url('/pexels-introspectivedsgn-4065806.jpg')" }}
       ></div>
       
       {/* OVERLAY ESCURO PARA LEITURA */}
