@@ -23,7 +23,7 @@ export default function Reviews() {
 
         {/* TÍTULO GIGANTE */}
         <h2 className="text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter text-white mb-8 leading-[0.9] drop-shadow-2xl">
-          Mais de 12.000 músicos <br className="hidden md:block" />
+          Mais de 4.000 artistas <br className="hidden md:block" />
           <span className="text-yellow-400">deixaram o papel para trás.</span>
         </h2>
 
