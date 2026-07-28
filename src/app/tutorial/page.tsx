@@ -1,14 +1,17 @@
 import { Metadata } from "next";
 import { 
   BookOpen, 
-  ShieldCheck, 
   Music, 
   Sliders, 
   ClipboardList, 
   Tv, 
   FileDown, 
   Info, 
-  Layers 
+  Layers,
+  UserPlus,
+  Share2,
+  Search,
+  WifiOff
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -20,6 +23,7 @@ export default function TutorialPage() {
   return (
     <div className="flex flex-col w-full bg-white text-black font-sans antialiased">
       
+      {/* SESSÃO HERO (Mantida como original) */}
       <section className="bg-yellow-400 border-b-8 border-black py-16 px-6">
         <div className="max-w-4xl mx-auto flex flex-col items-center">
           <div className="inline-block bg-black text-yellow-400 border-4 border-black font-black text-xs uppercase tracking-widest px-4 py-1 mb-6 shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]">
@@ -53,6 +57,7 @@ export default function TutorialPage() {
 
       <div className="min-h-screen bg-gray-50 flex flex-col md:flex-row w-full max-w-7xl mx-auto border-x-4 border-black">
         
+        {/* SIDEBAR DE NAVEGAÇÃO ATUALIZADA */}
         <aside className="w-full md:w-80 bg-white border-b-4 md:border-b-0 md:border-r-4 border-black p-6 md:sticky md:top-24 md:h-[calc(100vh-6rem)] overflow-y-auto shrink-0">
           <h2 className="font-black text-xl uppercase tracking-tighter mb-6 flex items-center gap-2">
             <BookOpen size={24} /> Índice Geral
@@ -61,57 +66,63 @@ export default function TutorialPage() {
             <div>
               <h3 className="font-bold text-xs text-gray-400 uppercase tracking-widest mb-3">Introdução</h3>
               <ul className="space-y-2 text-sm font-bold flex flex-col text-black">
-                <a href="#overview" className="hover:underline hover:text-yellow-600">Visão Geral (Overview)</a>
+                <a href="#overview" className="hover:underline hover:text-yellow-600">Bem-vindo ao CANTA.PRO</a>
                 <a href="#matriz-planos" className="hover:underline hover:text-yellow-600">Matriz de Planos</a>
               </ul>
             </div>
 
             <div>
-              <h3 className="font-bold text-xs text-gray-400 uppercase tracking-widest mb-3">As 7 Engrenagens</h3>
+              <h3 className="font-bold text-xs text-gray-400 uppercase tracking-widest mb-3">O Básico</h3>
               <ul className="space-y-2 text-sm font-bold flex flex-col text-black">
-                <a href="#mod-auth" className="hover:underline hover:text-yellow-600">1. Autenticação e Conta</a>
-                <a href="#mod-library" className="hover:underline hover:text-yellow-600">2. Biblioteca de Letras</a>
-                <a href="#mod-import" className="hover:underline hover:text-yellow-600">3. Criação e Importação</a>
-                <a href="#mod-timecode" className="hover:underline hover:text-yellow-600">4. Editor de Timecodes</a>
-                <a href="#mod-setlist" className="hover:underline hover:text-yellow-600">5. Gestão de Setlists</a>
-                <a href="#mod-stage" className="hover:underline hover:text-yellow-600">6. Palco e Teleprompter</a>
-                <a href="#mod-distribution" className="hover:underline hover:text-yellow-600 text-blue-600">7. Distribuição e Saída</a>
+                <a href="#criando-conta" className="hover:underline hover:text-yellow-600">Criando sua Conta</a>
+                <a href="#processo-basico" className="hover:underline hover:text-yellow-600">O Processo Básico (Passo a Passo)</a>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-bold text-xs text-gray-400 uppercase tracking-widest mb-3">Recursos Avançados</h3>
+              <ul className="space-y-2 text-sm font-bold flex flex-col text-black">
+                <a href="#gerenciando" className="hover:underline hover:text-yellow-600">Gerenciando seu Repertório</a>
+                <a href="#ferramentas-avancadas" className="hover:underline hover:text-yellow-600">Ferramentas Exclusivas (PRO)</a>
               </ul>
             </div>
           </nav>
         </aside>
 
+        {/* CONTEÚDO PRINCIPAL */}
         <main className="flex-1 p-6 md:p-12 bg-white overflow-hidden space-y-16">
           
+          {/* SESSÃO: BEM-VINDO */}
           <section id="overview" className="scroll-mt-28">
             <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight flex items-center gap-3 border-b-4 border-black pb-2 mb-6">
-              <img src="/IconCanta.svg" alt="" className="w-8 h-8 shrink-0" /> Visão Geral (Overview)
+              <img src="/IconCanta.svg" alt="" className="w-8 h-8 shrink-0" /> Bem-vindo ao CANTA.PRO
             </h2>
-            <p className="text-lg leading-relaxed text-gray-700 font-medium mb-4">
-              O <strong>CANTA.PRO</strong> foi projetado para atuar como o cérebro operacional do músico e da banda antes, durante e depois de subir ao palco. A filosofia central do sistema é converter a gestão complexa de repertórios, cifras e marcações de tempo em um fluxo visual brutalmente simples e à prova de falhas.
+            <p className="text-lg leading-relaxed text-gray-700 font-bold mb-4">
+              O CANTA.PRO foi criado para ser o seu braço direito no palco. Nossa missão é tirar a papelada, a desorganização e o medo de dar um "branco" do seu caminho, para que você foque no que realmente importa: <strong className="text-black">fazer um grande show.</strong>
             </p>
-            <div className="card-brutal bg-yellow-50 p-6 border-2">
-              <h4 className="font-black uppercase text-sm tracking-widest mb-2 flex items-center gap-2 text-yellow-800">
-                <Info size={18} /> Como usar o fluxo operacional padrão:
+            
+            <div className="card-brutal bg-yellow-50 p-6 border-4 border-black rounded-2xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] my-8">
+              <h4 className="font-black uppercase text-sm tracking-widest mb-4 flex items-center gap-2 text-black">
+                <Info size={18} className="text-yellow-500" /> Pense no aplicativo como três peças principais:
               </h4>
-              <ol className="list-decimal pl-5 space-y-2 font-bold text-gray-800">
-                <li>Alimente sua biblioteca criando letras manualmente ou puxando dados (PRO) da web.</li>
-                <li>Fatie a música em blocos cronológicos no editor de tempo (PRO) eliminando conflitos.</li>
-                <li>Escile as faixas montando o setlist do show com o sistema de arrastar e divisores de palco.</li>
-                <li>Ative o Modo Performance para transformar seu dispositivo em um teleprompter de alto contraste sem suspensão de tela.</li>
-              </ol>
+              <ul className="list-disc pl-5 space-y-3 font-bold text-gray-800">
+                <li><strong className="text-black">Músicas:</strong> Onde você guarda suas letras e cifras.</li>
+                <li><strong className="text-black">Repertórios (Setlists):</strong> Onde você junta essas músicas na ordem do show.</li>
+                <li><strong className="text-black">Modo Performance:</strong> O palco digital onde a magia acontece e a letra rola perfeitamente na sua frente.</li>
+              </ul>
             </div>
           </section>
 
+          {/* SESSÃO: MATRIZ DE PLANOS (Mantida como você solicitou) */}
           <section id="matriz-planos" className="scroll-mt-28">
             <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight flex items-center gap-3 border-b-4 border-black pb-2 mb-6">
-              <Layers size={32} /> Matriz de Diferenciação de Planos
+              <Layers size={32} className="text-yellow-500" /> Matriz de Diferenciação de Planos
             </h2>
-            <p className="text-lg leading-relaxed text-gray-700 font-medium mb-6">
-              O controle de acesso a recursos e travas dinâmicas de segurança (Paywall) seguem a tabela estruturada abaixo:
+            <p className="text-lg leading-relaxed text-gray-700 font-bold mb-6">
+              O controle de acesso a recursos e funcionalidades seguem a tabela estruturada abaixo:
             </p>
             
-            <div className="w-full overflow-x-auto border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+            <div className="w-full overflow-x-auto border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] rounded-2xl">
               <table className="w-full text-left border-collapse min-w-[600px]">
                 <thead>
                   <tr className="bg-black text-white uppercase font-black text-sm tracking-wider border-b-4 border-black">
@@ -153,7 +164,7 @@ export default function TutorialPage() {
                     <td className="p-4 text-center text-black bg-yellow-50/50">⚡ Edição Liberada</td>
                   </tr>
                   <tr className="border-b-0">
-                    <td className="p-4 border-r-2 border-black bg-gray-50">Sync Pré-Show (Cache 100% Offline)</td>
+                    <td className="p-4 border-r-2 border-black bg-gray-50">Sync Pré-Show (Cache Offline)</td>
                     <td className="p-4 border-r-2 border-black text-center text-gray-400">❌ Bloqueado</td>
                     <td className="p-4 border-r-2 border-black text-center text-gray-400">❌ Bloqueado</td>
                     <td className="p-4 text-center text-black font-black bg-yellow-400/30">👑 Exclusivo PRO</td>
@@ -165,78 +176,175 @@ export default function TutorialPage() {
 
           <hr className="border-4 border-black" />
 
-          <div className="space-y-16">
-            
-            <section id="mod-auth" className="scroll-mt-28">
-              <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight flex items-center gap-3 border-b-4 border-black pb-2 mb-4 text-black">
-                <ShieldCheck size={28} className="text-yellow-500 shrink-0" /> 1. Autenticação e Conta
-              </h3>
-              <ul className="space-y-3 font-bold text-gray-700 text-base list-disc pl-5">
-                <li><strong className="text-black">Cadastro e Login:</strong> Sistema de entrada criptografado e seguro via e-mail.</li>
-                <li><strong className="text-black">Verificação de Assinatura:</strong> Varredura e identificação automática do plano (Free, Base ou Pro) para acionamento das travas do Paywall.</li>
-              </ul>
-            </section>
+          {/* SESSÃO: CRIANDO CONTA */}
+          <section id="criando-conta" className="scroll-mt-28">
+            <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight flex items-center gap-3 border-b-4 border-black pb-2 mb-4 text-black">
+              <UserPlus size={28} className="text-yellow-500 shrink-0" /> Criando sua Conta
+            </h3>
+            <p className="text-lg leading-relaxed text-gray-700 font-bold mb-6">
+              Entrar no app é muito fácil. Você pode simplesmente usar o botão de <strong>Login com Google</strong> ou <strong>Spotify</strong> para criar sua conta em um clique, o que torna o processo super rápido. <br/><br/>
+              Se preferir, você pode usar seu e-mail pessoal e criar uma senha. Nesse caso, enviaremos uma mensagem rápida para a sua caixa de entrada. É só clicar no link para validar, voltar para o app e pronto: a casa é sua.
+            </p>
 
-            <section id="mod-library" className="scroll-mt-28">
-              <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight flex items-center gap-3 border-b-4 border-black pb-2 mb-4 text-black">
-                <Music size={28} className="text-yellow-500 shrink-0" /> 2. Biblioteca de Letras (/songs)
-              </h3>
-              <ul className="space-y-3 font-bold text-gray-700 text-base list-disc pl-5">
-                <li><strong className="text-black">Guarda-Costas (Trava Free):</strong> Algoritmo de segurança que bloqueia a criação de novas faixas se a conta Free atingir 10 músicas salvas, interrompendo o fluxo e abrindo a tela de Upgrade.</li>
-              </ul>
-            </section>
+            {/* SCREENSHOT 1 */}
+            <div className="my-8 w-full bg-gray-100 border-4 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+              <div className="bg-black px-4 py-2 border-b-4 border-black flex gap-2 items-center">
+                <div className="w-3 h-3 rounded-full bg-red-500 border-2 border-black"></div>
+                <div className="w-3 h-3 rounded-full bg-yellow-400 border-2 border-black"></div>
+                <div className="w-3 h-3 rounded-full bg-green-500 border-2 border-black"></div>
+              </div>
+              <img src="/screenshots/1.jpg" alt="Tela de Login do CANTA.PRO" className="w-full h-auto object-cover min-h-[200px] bg-zinc-200" />
+            </div>
+          </section>
 
-            <section id="mod-import" className="scroll-mt-28">
-              <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight flex items-center gap-3 border-b-4 border-black pb-2 mb-4 text-black">
-                <Layers size={28} className="text-yellow-500 shrink-0" /> 3. Importação de Músicas
-              </h3>
-              <ul className="space-y-3 font-bold text-gray-700 text-base list-disc pl-5">
-                <li><strong className="text-black">Buscador Web Mundial <span className="text-yellow-500">(Exclusivo PRO)</span>:</strong> Conexão direta global para localizar arquivos de letras completas instantaneamente, dispensando digitação.</li>
-              </ul>
-            </section>
+          {/* SESSÃO: PROCESSO BÁSICO */}
+          <section id="processo-basico" className="scroll-mt-28">
+            <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight flex items-center gap-3 border-b-4 border-black pb-2 mb-4 text-black">
+              <Music size={28} className="text-yellow-500 shrink-0" /> O Processo Básico (Passo a Passo)
+            </h3>
+            <p className="text-lg leading-relaxed text-gray-700 font-bold mb-8">
+              O fluxo do CANTA.PRO é muito simples e intuitivo. Veja como montar o seu primeiro show:
+            </p>
 
-            <section id="mod-timecode" className="scroll-mt-28">
-              <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight flex items-center gap-3 border-b-4 border-black pb-2 mb-4 text-black">
-                <Sliders size={28} className="text-yellow-500 shrink-0" /> 4. Editor de Timecodes <span className="text-yellow-500 text-lg md:text-xl">(Exclusivo PRO)</span>
-              </h3>
-              <ul className="space-y-3 font-bold text-gray-700 text-base list-disc pl-5">
-                <li><strong className="text-black">Parser Inteligente de Milissegundos:</strong> Motor lógico interno que lê as tags de tempo e divide a música de forma cirúrgica para o teleprompter.</li>
-                <li><strong className="text-black">Preview Visual com Autoscroll:</strong> Janela de simulação integrada que roda a rolagem automática em tempo real. (Contas Free e Basic utilizam o Prompter de rolagem manual).</li>
-              </ul>
-            </section>
+            <div className="space-y-12">
+              {/* PASSO 1 */}
+              <div>
+                <h4 className="font-black text-xl uppercase mb-3 text-black">Passo 1: Crie uma Música</h4>
+                <p className="text-base font-bold text-gray-700 leading-relaxed mb-6">
+                  O primeiro passo é colocar o seu material no app. Ao adicionar uma nova música, preencha o básico: Título e Artista. <strong>Dica de ouro:</strong> não esqueça de colocar a <strong>Duração</strong> aproximada da música! É ela que ajuda o aplicativo a calcular a velocidade em que a tela vai rolar para você. <br/><br/>
+                  Depois, é só colar a sua letra (ou digitar) na caixa de texto e salvar. Faça isso com quantas músicas quiser criar. <em>(No plano Free, você pode adicionar até 10 letras para testar).</em>
+                </p>
+                {/* SCREENSHOT 2 */}
+                <div className="w-full bg-gray-100 border-4 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                  <div className="bg-black px-4 py-2 border-b-4 border-black flex gap-2 items-center"><div className="w-3 h-3 rounded-full bg-red-500 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-yellow-400 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-green-500 border-2 border-black"></div></div>
+                  <img src="/screenshots/2.jpg" alt="Criando uma música" className="w-full h-auto object-cover min-h-[200px] bg-zinc-200" />
+                </div>
+              </div>
 
-            <section id="mod-setlist" className="scroll-mt-28">
-              <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight flex items-center gap-3 border-b-4 border-black pb-2 mb-4 text-black">
-                <ClipboardList size={28} className="text-yellow-500 shrink-0" /> 5. Gestão de Setlists
-              </h3>
-              <ul className="space-y-3 font-bold text-gray-700 text-base list-disc pl-5">
-                <li><strong className="text-black">Limite de Criação:</strong> Contas Free podem criar apenas 1 Repertório. Usuários Basic e Pro têm criação ilimitada.</li>
-                <li><strong className="text-black">Criação de Divisores <span className="text-yellow-500">(Exclusivo PRO)</span>:</strong> Botão dedicado à criação de blocos escuros ("SET 1", "INTERVALO") que se mesclam livremente na lista de músicas.</li>
-              </ul>
-            </section>
+              {/* PASSO 2 */}
+              <div>
+                <h4 className="font-black text-xl uppercase mb-3 text-black">Passo 2: Crie um Repertório (Setlist)</h4>
+                <p className="text-base font-bold text-gray-700 leading-relaxed mb-6">
+                  Com suas letras salvas na biblioteca, vá na aba de Setlists e crie um novo repertório. Dê um nome para o evento (ex: "Show no Bar do João"). Agora, basta pesquisar e importar as letras que você já criou para dentro dessa lista. Você pode arrastar as músicas para reorganizar a ordem perfeitamente. O seu show está montado.
+                </p>
+                {/* SCREENSHOT 3 */}
+                <div className="w-full bg-gray-100 border-4 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                  <div className="bg-black px-4 py-2 border-b-4 border-black flex gap-2 items-center"><div className="w-3 h-3 rounded-full bg-red-500 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-yellow-400 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-green-500 border-2 border-black"></div></div>
+                  <img src="/screenshots/3.jpg" alt="Montando um Setlist" className="w-full h-auto object-cover min-h-[200px] bg-zinc-200" />
+                </div>
+              </div>
 
-            <section id="mod-stage" className="scroll-mt-28">
-              <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight flex items-center gap-3 border-b-4 border-black pb-2 mb-4 text-black">
-                <Tv size={28} className="text-yellow-500 shrink-0" /> 6. Palco / Teleprompter
-              </h3>
-              <ul className="space-y-3 font-bold text-gray-700 text-base list-disc pl-5">
-                <li><strong className="text-black">Bloqueio de Suspensão (Wake Lock):</strong> API nativa aplicada que impede o escurecimento automático da tela do dispositivo no meio do show.</li>
-                <li><strong className="text-black">Suporte a Pedais Bluetooth:</strong> Escuta contínua de eventos de página para virar o roteiro sem o uso das mãos.</li>
-              </ul>
-            </section>
+              {/* PASSO 3 */}
+              <div>
+                <h4 className="font-black text-xl uppercase mb-3 text-black">Passo 3: O Modo Performance (A Magia Acontece)</h4>
+                <p className="text-base font-bold text-gray-700 leading-relaxed mb-6">
+                  É aqui que o CANTA.PRO brilha. Ao abrir seu repertório e entrar no Modo Performance, a tela se transforma em um teleprompter de alto contraste focado na sua leitura. Você tem total controle:
+                </p>
+                <ul className="list-disc pl-5 space-y-2 font-bold text-gray-700 mb-6">
+                  <li>Use os botões para dar Play, pular para a próxima música ou voltar.</li>
+                  <li>No menu superior, você pode abrir a lista do repertório rapidamente para pular para uma faixa específica.</li>
+                  <li>No menu de configurações, você ajusta a <strong>velocidade da rolagem</strong>, o <strong>tamanho da fonte</strong> (para ler de longe) e pode ativar opções como comentários e Auto-play.</li>
+                </ul>
+                {/* SCREENSHOT 4 */}
+                <div className="w-full bg-gray-100 border-4 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                  <div className="bg-black px-4 py-2 border-b-4 border-black flex gap-2 items-center"><div className="w-3 h-3 rounded-full bg-red-500 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-yellow-400 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-green-500 border-2 border-black"></div></div>
+                  <img src="/screenshots/4.jpg" alt="Modo Performance" className="w-full h-auto object-cover min-h-[200px] bg-zinc-200" />
+                </div>
+              </div>
+            </div>
+          </section>
 
-            <section id="mod-distribution" className="scroll-mt-28">
-              <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight flex items-center gap-3 border-b-4 border-black pb-2 mb-4 text-black">
-                <FileDown size={28} className="text-yellow-500 shrink-0" /> 7. Distribuição
-              </h3>
-              <ul className="space-y-3 font-bold text-gray-700 text-base list-disc pl-5">
-                <li><strong className="text-black">Compartilhamento de Roteiro <span className="bg-yellow-100 px-1 text-black text-sm">(Plano Básico+)</span>:</strong> Gere links únicos associados a cada setlist. Os outros integrantes podem editar e colaborar em tempo real. (Se o usuário Free clicar no link, ele tem acesso apenas de leitura).</li>
-                <li><strong className="text-black">Sistema de Impressão <span className="text-yellow-500">(Exclusivo PRO)</span>:</strong> Exportação de PDFs limpos contendo apenas o roteiro geral para a equipe técnica.</li>
-                <li><strong className="text-black">Sync Pré-Show <span className="text-yellow-500">(Exclusivo PRO)</span>:</strong> Baixa todo o seu banco de dados para a memória (cache) do dispositivo e garante que o show aconteça 100% offline.</li>
-              </ul>
-            </section>
+          <hr className="border-4 border-black" />
 
-          </div>
+          {/* SESSÃO: GERENCIANDO SEU REPERTÓRIO */}
+          <section id="gerenciando" className="scroll-mt-28">
+            <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight flex items-center gap-3 border-b-4 border-black pb-2 mb-4 text-black">
+              <ClipboardList size={28} className="text-yellow-500 shrink-0" /> Gerenciando seu Repertório
+            </h3>
+            <p className="text-lg leading-relaxed text-gray-700 font-bold mb-8">
+              Temos funções importantíssimas para quem toca em banda, que ficam liberadas nos planos <strong className="text-black">Básico</strong> e <strong className="text-black">PRO</strong>.
+            </p>
+
+            <div className="space-y-12">
+              <div>
+                <h4 className="font-black text-xl uppercase mb-3 flex items-center gap-2"><Share2 size={20}/> Compartilhar via Link <span className="bg-yellow-200 text-black px-2 py-1 rounded text-xs ml-2">BÁSICO & PRO</span></h4>
+                <p className="text-base font-bold text-gray-700 leading-relaxed mb-6">
+                  Chega de mandar arquivos de texto no grupo da banda. O aplicativo gera um link exclusivo do seu repertório. Você manda isso por WhatsApp, e-mail ou Telegram. A pessoa clica, se junta à sua playlist e pronto: a colaboração está rolando! Se você alterar a ordem das músicas, todo mundo vê a mudança na hora.
+                </p>
+                {/* SCREENSHOT 5 */}
+                <div className="w-full bg-gray-100 border-4 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                  <div className="bg-black px-4 py-2 border-b-4 border-black flex gap-2 items-center"><div className="w-3 h-3 rounded-full bg-red-500 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-yellow-400 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-green-500 border-2 border-black"></div></div>
+                  <img src="/screenshots/5.jpg" alt="Compartilhar Link" className="w-full h-auto object-cover min-h-[200px] bg-zinc-200" />
+                </div>
+              </div>
+
+              <div>
+                <h4 className="font-black text-xl uppercase mb-3 flex items-center gap-2"><FileDown size={20}/> Impressão em PDF <span className="bg-black text-yellow-400 px-2 py-1 rounded text-xs ml-2">EXCLUSIVO PRO</span></h4>
+                <p className="text-base font-bold text-gray-700 leading-relaxed mb-6">
+                  Precisa de um backup de papel para uma emergência ou quer entregar o roteiro para o técnico de som? Clique no botão de imprimir e um documento em PDF será gerado instantaneamente. Ele já sai formatado para otimizar espaço e reduzir o número de folhas. Você pode mandar o arquivo digitalmente ou enviar direto para a sua impressora.
+                </p>
+                {/* SCREENSHOT 6 */}
+                <div className="w-full bg-gray-100 border-4 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                  <div className="bg-black px-4 py-2 border-b-4 border-black flex gap-2 items-center"><div className="w-3 h-3 rounded-full bg-red-500 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-yellow-400 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-green-500 border-2 border-black"></div></div>
+                  <img src="/screenshots/6.jpg" alt="Geração de PDF" className="w-full h-auto object-cover min-h-[200px] bg-zinc-200" />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <hr className="border-4 border-black" />
+
+          {/* SESSÃO: FERRAMENTAS AVANÇADAS */}
+          <section id="ferramentas-avancadas" className="scroll-mt-28">
+            <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight flex items-center gap-3 border-b-4 border-black pb-2 mb-4 text-black">
+              <Sliders size={28} className="text-yellow-500 shrink-0" /> Ferramentas Avançadas (Exclusivas PRO)
+            </h3>
+            <p className="text-lg leading-relaxed text-gray-700 font-bold mb-8">
+              Para quem quer o máximo de automação e segurança, o plano <strong className="text-black">PRO</strong> oferece ferramentas exclusivas que mudam o jogo no palco.
+            </p>
+
+            <div className="space-y-12">
+              <div>
+                <h4 className="font-black text-xl uppercase mb-3 flex items-center gap-2"><Search size={20}/> Busca na Web</h4>
+                <p className="text-base font-bold text-gray-700 leading-relaxed mb-6">
+                  É o nosso motor de busca dentro do CANTA.PRO. Você não precisa digitar letras gigantes na mão. Basta pesquisar pelo nome da música e do artista, e o app varre a internet atrás do arquivo. A maioria já vem com sincronização automática de tempo, ou você pode escolher a versão somente texto. É só clicar e a música vai direto para a sua biblioteca.
+                </p>
+                {/* SCREENSHOT 7 */}
+                <div className="w-full bg-gray-100 border-4 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                  <div className="bg-black px-4 py-2 border-b-4 border-black flex gap-2 items-center"><div className="w-3 h-3 rounded-full bg-red-500 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-yellow-400 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-green-500 border-2 border-black"></div></div>
+                  <img src="/screenshots/7.jpg" alt="Busca na Web" className="w-full h-auto object-cover min-h-[200px] bg-zinc-200" />
+                </div>
+              </div>
+
+              <div>
+                <h4 className="font-black text-xl uppercase mb-3 flex items-center gap-2"><WifiOff size={20}/> Baixar Offline (Pré-Show)</h4>
+                <p className="text-base font-bold text-gray-700 leading-relaxed mb-6">
+                  A internet do barzinho caiu? Sem problemas. Com um clique, você baixa o seu banco de dados inteiro para a memória do seu celular ou tablet. O aplicativo vai ler esses arquivos locais e o seu show não para. <br/><br/>
+                  <span className="text-sm bg-yellow-100 p-2 rounded block"><em>Aviso importante: enquanto o app estiver no modo offline sem internet, funcionalidades que dependem da nuvem, como buscar na web, editar ou criar novas letras, ficam temporariamente desativadas até você voltar a ter conexão.</em></span>
+                </p>
+                {/* SCREENSHOT 8 */}
+                <div className="w-full bg-gray-100 border-4 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                  <div className="bg-black px-4 py-2 border-b-4 border-black flex gap-2 items-center"><div className="w-3 h-3 rounded-full bg-red-500 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-yellow-400 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-green-500 border-2 border-black"></div></div>
+                  <img src="/screenshots/8.jpg" alt="Sincronização Offline" className="w-full h-auto object-cover min-h-[200px] bg-zinc-200" />
+                </div>
+              </div>
+
+              <div>
+                <h4 className="font-black text-xl uppercase mb-3 flex items-center gap-2"><Tv size={20}/> Editor de Timecode (Sincronia Perfeita)</h4>
+                <p className="text-base font-bold text-gray-700 leading-relaxed mb-6">
+                  Esse recurso é fantástico e te dá liberdade total! O Timecode permite que você fatie a sua letra e customize como cada bloco de texto aparece na tela. <br/><br/>
+                  Funciona assim: você cria os seus próprios blocos e marca o tempo exato de início e fim daquela estrofe, construindo a sequência no tempo real da música. O teleprompter vai rolar sozinho, seguindo o compasso que você marcou. <br/><br/>
+                  Além disso, cada bloco permite que você adicione <strong>Notas de Palco</strong> (como "Entra a guitarra", "Refrão forte", etc). Essas notas aparecem destacadas em <strong>amarelo</strong> junto com a letra no Modo Performance, servindo como pequenos lembretes visuais para você não errar nenhum arranjo. A liberdade para montar a sua leitura é absoluta.
+                </p>
+                {/* SCREENSHOT 9 */}
+                <div className="w-full bg-gray-100 border-4 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                  <div className="bg-black px-4 py-2 border-b-4 border-black flex gap-2 items-center"><div className="w-3 h-3 rounded-full bg-red-500 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-yellow-400 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-green-500 border-2 border-black"></div></div>
+                  <img src="/screenshots/9.jpg" alt="Editor de Timecode" className="w-full h-auto object-cover min-h-[200px] bg-zinc-200" />
+                </div>
+              </div>
+            </div>
+          </section>
+
         </main>
       </div>
     </div>
