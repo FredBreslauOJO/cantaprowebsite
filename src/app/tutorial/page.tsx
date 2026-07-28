@@ -11,7 +11,8 @@ import {
   UserPlus,
   Share2,
   Search,
-  WifiOff
+  WifiOff,
+  Guitar
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -23,7 +24,7 @@ export default function TutorialPage() {
   return (
     <div className="flex flex-col w-full bg-white text-black font-sans antialiased">
       
-      {/* SESSÃO HERO (Mantida como original) */}
+      {/* SESSÃO HERO */}
       <section className="bg-yellow-400 border-b-8 border-black py-16 px-6">
         <div className="max-w-4xl mx-auto flex flex-col items-center">
           <div className="inline-block bg-black text-yellow-400 border-4 border-black font-black text-xs uppercase tracking-widest px-4 py-1 mb-6 shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]">
@@ -57,7 +58,7 @@ export default function TutorialPage() {
 
       <div className="min-h-screen bg-gray-50 flex flex-col md:flex-row w-full max-w-7xl mx-auto border-x-4 border-black">
         
-        {/* SIDEBAR DE NAVEGAÇÃO ATUALIZADA */}
+        {/* SIDEBAR DE NAVEGAÇÃO */}
         <aside className="w-full md:w-80 bg-white border-b-4 md:border-b-0 md:border-r-4 border-black p-6 md:sticky md:top-24 md:h-[calc(100vh-6rem)] overflow-y-auto shrink-0">
           <h2 className="font-black text-xl uppercase tracking-tighter mb-6 flex items-center gap-2">
             <BookOpen size={24} /> Índice Geral
@@ -84,6 +85,13 @@ export default function TutorialPage() {
               <ul className="space-y-2 text-sm font-bold flex flex-col text-black">
                 <a href="#gerenciando" className="hover:underline hover:text-yellow-600">Gerenciando seu Repertório</a>
                 <a href="#ferramentas-avancadas" className="hover:underline hover:text-yellow-600">Ferramentas Exclusivas (PRO)</a>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-bold text-xs text-gray-400 uppercase tracking-widest mb-3">Dica Extra</h3>
+              <ul className="space-y-2 text-sm font-bold flex flex-col text-black">
+                <a href="#cifras" className="hover:underline hover:text-yellow-600">Bônus: Suporte para Cifras</a>
               </ul>
             </div>
           </nav>
@@ -113,7 +121,7 @@ export default function TutorialPage() {
             </div>
           </section>
 
-          {/* SESSÃO: MATRIZ DE PLANOS (Mantida como você solicitou) */}
+          {/* SESSÃO: MATRIZ DE PLANOS */}
           <section id="matriz-planos" className="scroll-mt-28">
             <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight flex items-center gap-3 border-b-4 border-black pb-2 mb-6">
               <Layers size={32} className="text-yellow-500" /> Matriz de Diferenciação de Planos
@@ -342,6 +350,25 @@ export default function TutorialPage() {
                   <img src="/screenshots/9.jpg" alt="Editor de Timecode" className="w-full h-auto object-cover min-h-[200px] bg-zinc-200" />
                 </div>
               </div>
+            </div>
+          </section>
+
+          <hr className="border-4 border-black" />
+
+          {/* SESSÃO: BÔNUS CIFRAS */}
+          <section id="cifras" className="scroll-mt-28 pb-16">
+            <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight flex items-center gap-3 border-b-4 border-black pb-2 mb-4 text-black">
+              <Guitar size={28} className="text-yellow-500 shrink-0" /> Bônus: Suporte para Cifras (Todos os Planos)
+            </h3>
+            <p className="text-lg leading-relaxed text-gray-700 font-bold mb-6">
+              O CANTA.PRO não é só para cantores! Se você toca violão, guitarra, teclado ou qualquer outro instrumento, o app também suporta <strong>Cifras</strong> perfeitamente. <br/><br/>
+              Basta colar as suas cifras diretamente no campo de texto onde você digitaria a letra. E se quiser uma experiência ainda mais avançada, você pode quebrar as cifras em blocos e usar o Editor de Timecode (no plano PRO) para deixar a cifra rolar sozinha, no tempo exato da música. <br/><br/>
+              Assim, você nunca mais precisa soltar o instrumento para ficar virando página de pasta ou scrollando a tela do celular para chegar na próxima seção da música!
+            </p>
+            {/* SCREENSHOT 10 */}
+            <div className="w-full bg-gray-100 border-4 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+              <div className="bg-black px-4 py-2 border-b-4 border-black flex gap-2 items-center"><div className="w-3 h-3 rounded-full bg-red-500 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-yellow-400 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-green-500 border-2 border-black"></div></div>
+              <img src="/screenshots/10.jpg" alt="Suporte para Cifras" className="w-full h-auto object-cover min-h-[200px] bg-zinc-200" />
             </div>
           </section>
 
