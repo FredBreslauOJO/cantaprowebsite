@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "../components/Header";
@@ -6,25 +6,33 @@ import Footer from "../components/Footer";
 
 const inter = Inter({ subsets: ["latin"], weight: ["400", "700", "900"] });
 
+// Configuração visual da barra do navegador em dispositivos móveis
+export const viewport: Viewport = {
+  themeColor: '#000000',
+};
+
+// Configuração completa de SEO e Redes Sociais
 export const metadata: Metadata = {
-  title: 'CANTA.PRO | O Teleprompter Definitivo para Músicos',
-  description: 'O fim da dúvida na hora de cantar. Baixe letras, organize seu setlist, sincronize a banda inteira e use o teleprompter offline no palco.',
+  metadataBase: new URL('https://www.canta.pro'),
+  title: 'CANTA.PRO | Descomplique seu Show e Foque na Performance',
+  description: 'O app que tira o problema do caminho. Baixe letras, organize seu repertório, compartilhe com a banda e use nosso teleprompter profissional no palco.',
   keywords: [
-    'teleprompter para músicos', 
-    'aplicativo de repertório', 
-    'cifras offline no palco', 
-    'organizar setlist de banda', 
-    'app para cantores', 
-    'letras de música no palco'
+    'teleprompter profissional', 
+    'organizar repertório musical', 
+    'baixar letras de música online', 
+    'compartilhar setlist com a banda', 
+    'editar letras e cifras', 
+    'teleprompter para cantores e músicos',
+    'gestão de setlist'
   ],
   openGraph: {
     title: 'CANTA.PRO | O Teleprompter Definitivo para Músicos',
-    description: 'Chega de dar branco no palco. Organize seu repertório e sincronize sua banda com a melhor ferramenta para músicos.',
+    description: 'Descomplique seu show. Organize suas letras, crie repertórios e sincronize sua banda com a melhor ferramenta de palco.',
     url: 'https://www.canta.pro',
     siteName: 'CANTA.PRO',
     images: [
       {
-        url: 'https://www.canta.pro/og-image.jpg',
+        url: '/og-image.jpg', // Caminho relativo habilitado pelo metadataBase
         width: 1200,
         height: 630,
         alt: 'CANTA.PRO - Aplicativo para Músicos',
@@ -37,7 +45,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'CANTA.PRO | O Fim da Dúvida na Hora de Cantar',
     description: 'Baixe letras, organize seu setlist e sincronize a banda inteira no palco.',
-    images: ['https://www.canta.pro/og-image.jpg'],
+    images: ['/og-image.jpg'],
   },
 };
 
