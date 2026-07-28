@@ -34,13 +34,14 @@ export default function ContatoPage() {
     e.preventDefault();
     setStatus("enviando");
 
+    // 1. Salva no banco de dados primeiro
     const { error } = await supabase.from("contacts").insert([
       {
         name: nome,
         email: email,
         subject: assunto,
         message: mensagem,
-        status: "Aberto" // Mudando para a nomenclatura de Tickets
+        status: "Aberto"
       }
     ]);
 
@@ -48,6 +49,18 @@ export default function ContatoPage() {
       console.error(error);
       setStatus("erro");
     } else {
+      // 2. Com o ticket salvo, dispara silenciosamente a notificação para você
+      try {
+        await fetch('/api/send-ticket', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nome, email, assunto, mensagem })
+        });
+      } catch (emailError) {
+        console.error("Erro na notificação de e-mail, mas o ticket foi salvo:", emailError);
+      }
+
+      // 3. Mostra a mensagem de sucesso para o usuário
       setStatus("sucesso");
       setNome("");
       setEmail("");
@@ -139,7 +152,7 @@ export default function ContatoPage() {
           <button 
             type="submit" 
             disabled={status === "enviando"} 
-            className="btn-brutal text-xl mt-2 rounded-xl w-full disabled:opacity-50 disabled:cursor-not-allowed"
+            className="btn-brutal text-xl mt-2 rounded-xl w-full disabled:opacity-50 disabled:cursor-not-allowed !bg-black !text-white hover:!bg-yellow-400 hover:!text-black transition-colors"
           >
             {status === "enviando" ? "Processando..." : "Abrir Chamado"}
           </button>
