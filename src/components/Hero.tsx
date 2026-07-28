@@ -20,7 +20,9 @@ export default function Hero() {
 
       {/* CONTEÚDO DO TEXTO BRUTALISTA */}
       <div className="relative z-10 max-w-5xl mx-auto text-center mt-12">
-        <div className="inline-block bg-yellow-400 text-black border-4 border-black font-black text-xs md:text-sm uppercase tracking-widest px-6 py-2 mb-8 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+        
+        {/* BADGE CORRIGIDO: ARREDONDADO */}
+        <div className="inline-block bg-yellow-400 text-black border-2 border-yellow-400 font-black text-xs md:text-sm uppercase tracking-widest px-6 py-2 mb-8 rounded-full shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]">
           Chega de dar branco no palco
         </div>
         
@@ -43,7 +45,7 @@ export default function Hero() {
           </a>
           <a 
             href="#features" 
-            className="btn-brutal-outline text-lg w-full sm:w-auto text-center rounded-xl"
+            className="btn-brutal-outline text-lg w-full sm:w-auto text-center rounded-xl border-white text-white hover:bg-white hover:text-black"
           >
             Ver Recursos
           </a>
