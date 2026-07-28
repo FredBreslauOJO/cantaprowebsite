@@ -5,7 +5,6 @@ export default function AllFeatures() {
     <section id="all-features" className="py-32 px-6 bg-gray-100 border-b-8 border-black relative">
       <div className="max-w-6xl mx-auto">
         
-        {/* CABEÇALHO DA SEÇÃO */}
         <div className="text-center mb-24">
           <h2 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-black">
             Raio-X do App
@@ -15,7 +14,6 @@ export default function AllFeatures() {
           </p>
         </div>
 
-        {/* CONTAINER DOS CARTÕES EMPILHÁVEIS (STICKY PARALLAX) */}
         <div className="relative flex flex-col gap-8 pb-16">
           
           {/* CARTÃO 1: FREE */}
@@ -29,25 +27,21 @@ export default function AllFeatures() {
                   A porta de entrada
                 </h3>
                 <p className="text-base font-bold text-gray-500 leading-relaxed">
-                  Para o músico abandonar o caderno e entender como a organização digital funciona.
+                  Para o músico testar a interface do aplicativo e organizar shows rápidos na mão.
                 </p>
               </div>
               <div className="md:w-2/3 grid sm:grid-cols-2 gap-8">
                 <div>
-                  <h4 className="font-black text-xl uppercase mb-2 text-red-600">Limite de 10 Músicas</h4>
+                  <h4 className="font-black text-xl uppercase mb-2 text-red-600">Máximo 10 Músicas</h4>
                   <p className="text-sm font-bold text-gray-700">Espaço contido para você testar a interface do aplicativo antes de migrar todo o seu material.</p>
                 </div>
                 <div>
                   <h4 className="font-black text-xl uppercase mb-2 text-red-600">1 Único Repertório</h4>
-                  <p className="text-sm font-bold text-gray-700">Crie 1 setlist básico para testar a plataforma em ensaios simples.</p>
+                  <p className="text-sm font-bold text-gray-700">Crie 1 setlist básico para testar a plataforma. Se for convidado, apenas leitura é permitida.</p>
                 </div>
                 <div>
-                  <h4 className="font-black text-xl uppercase mb-2 text-gray-400">Importação Bloqueada</h4>
-                  <p className="text-sm font-bold text-gray-500">A busca online (LRCLIB) não está disponível. As letras e cifras devem ser digitadas manualmente.</p>
-                </div>
-                <div>
-                  <h4 className="font-black text-xl uppercase mb-2 text-gray-400">Sincronia Bloqueada</h4>
-                  <p className="text-sm font-bold text-gray-500">A importação do timecode fica desativada. O prompter tem rolagem apenas manual no plano grátis.</p>
+                  <h4 className="font-black text-xl uppercase mb-2 text-gray-400">Ferramentas Bloqueadas</h4>
+                  <p className="text-sm font-bold text-gray-500">As letras e cifras devem ser digitadas manualmente. A rolagem do teleprompter é estritamente manual.</p>
                 </div>
               </div>
             </div>
@@ -61,28 +55,24 @@ export default function AllFeatures() {
                   <Zap size={16} /> Básico
                 </div>
                 <h3 className="text-4xl md:text-5xl font-black uppercase tracking-tight leading-none mb-4 text-black">
-                  Segurança & Praticidade
+                  Segurança & Liberdade
                 </h3>
                 <p className="text-base font-bold text-black/80 leading-relaxed">
-                  Para o músico ativo que quer gerenciar toda sua vida musical sem limitações.
+                  Para o músico que quer gerenciar toda sua vida musical sem limitações de espaço.
                 </p>
               </div>
               <div className="md:w-2/3 grid sm:grid-cols-2 gap-8">
                 <div>
-                  <h4 className="font-black text-xl uppercase mb-2 flex items-center gap-2">Ilimitado <Zap size={20}/></h4>
+                  <h4 className="font-black text-xl uppercase mb-2 flex items-center gap-2">Limites Zerados <Zap size={20}/></h4>
                   <p className="text-sm font-bold text-gray-900">Cadastre infinitas músicas e crie quantos setlists quiser para todas as suas bandas e eventos.</p>
                 </div>
                 <div>
-                  <h4 className="font-black text-xl uppercase mb-2 flex items-center gap-2">Busca Online <Zap size={20}/></h4>
-                  <p className="text-sm font-bold text-gray-900">Desbloqueio da importação Web. Busque o artista e a música vem completa para o app com um clique.</p>
+                  <h4 className="font-black text-xl uppercase mb-2 flex items-center gap-2">Compartilhamento <Zap size={20}/></h4>
+                  <p className="text-sm font-bold text-gray-900">Gere links de convite e adicione outros membros para acessarem e editarem o roteiro junto com você.</p>
                 </div>
                 <div>
-                  <h4 className="font-black text-xl uppercase mb-2 flex items-center gap-2">Acesso Offline <Zap size={20}/></h4>
-                  <p className="text-sm font-bold text-gray-900">Funciona perfeitamente em palcos onde o sinal de celular não chega ou o Wi-Fi é ruim.</p>
-                </div>
-                <div>
-                  <h4 className="font-black text-xl uppercase mb-2 flex items-center gap-2">Sincronia Liberta <Zap size={20}/></h4>
-                  <p className="text-sm font-bold text-gray-900">Sincronize individualmente as letras para rolarem sozinhas durante a sua execução no palco.</p>
+                  <h4 className="font-black text-xl uppercase mb-2 flex items-center gap-2">Teleprompter Nativo <Zap size={20}/></h4>
+                  <p className="text-sm font-bold text-gray-900">Acesse o Modo Performance com alto contraste e rolagem manual em tela cheia (Wake-Lock ativo).</p>
                 </div>
               </div>
             </div>
@@ -99,25 +89,25 @@ export default function AllFeatures() {
                   Ferramentas Avançadas
                 </h3>
                 <p className="text-base font-bold text-gray-400 leading-relaxed">
-                  Para gerenciar a equipe completa, exportar materiais físicos e edição profissional.
+                  Automações completas, sincronia perfeita e contingência física 100% offline.
                 </p>
               </div>
               <div className="md:w-2/3 grid sm:grid-cols-2 gap-8">
                 <div>
-                  <h4 className="font-black text-xl uppercase mb-2 text-yellow-400 flex items-center gap-2">Colaboração de Banda <Crown size={20}/></h4>
-                  <p className="text-sm font-bold text-gray-300">Compartilhamento de banco de dados na nuvem. Atualize o repertório e ele reflete no painel da banda inteira.</p>
+                  <h4 className="font-black text-xl uppercase mb-2 text-yellow-400 flex items-center gap-2">Busca na Web <Crown size={20}/></h4>
+                  <p className="text-sm font-bold text-gray-300">Esqueça a digitação. Importe letras e cifras completas diretamente dos maiores bancos de dados globais.</p>
                 </div>
                 <div>
-                  <h4 className="font-black text-xl uppercase mb-2 text-yellow-400 flex items-center gap-2">Exportação de Roteiros <Crown size={20}/></h4>
-                  <p className="text-sm font-bold text-gray-300">Gere roteiros, imprima contingências em papel ou exporte o setlist para entregar ao técnico de som.</p>
+                  <h4 className="font-black text-xl uppercase mb-2 text-yellow-400 flex items-center gap-2">Sync Pré-Show Offline <Crown size={20}/></h4>
+                  <p className="text-sm font-bold text-gray-300">Baixe todo o seu banco de dados para a memória (cache) do dispositivo e faça o show mesmo sem Wi-Fi.</p>
                 </div>
                 <div>
                   <h4 className="font-black text-xl uppercase mb-2 text-yellow-400 flex items-center gap-2">Editor de Timecode <Crown size={20}/></h4>
-                  <p className="text-sm font-bold text-gray-300">Acesso ao editor avançado para ajustar milissegundos precisos das rolagens sincronizadas.</p>
+                  <p className="text-sm font-bold text-gray-300">Fatie a letra em blocos com tempos exatos. O teleprompter rola sozinho no ritmo da música.</p>
                 </div>
                 <div>
-                  <h4 className="font-black text-xl uppercase mb-2 text-yellow-400 flex items-center gap-2">Tudo do Básico <Crown size={20}/></h4>
-                  <p className="text-sm font-bold text-gray-300">Músicas ilimitadas, busca online e funcionamento offline já inclusos na mensalidade.</p>
+                  <h4 className="font-black text-xl uppercase mb-2 text-yellow-400 flex items-center gap-2">Separadores & PDF <Crown size={20}/></h4>
+                  <p className="text-sm font-bold text-gray-300">Adicione avisos visuais de palco no setlist e exporte roteiros limpos em PDF para imprimir.</p>
                 </div>
               </div>
             </div>

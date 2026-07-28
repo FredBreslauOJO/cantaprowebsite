@@ -25,10 +25,10 @@ export default function Pricing() {
              </div>
              <div className="w-full md:w-1/3">
                 <ul className="space-y-4 font-bold text-lg text-gray-800">
-                  <li className="flex items-center gap-3"><span className="text-green-500">✓</span> Máximo de 10 Músicas</li>
+                  <li className="flex items-center gap-3"><span className="text-green-500">✓</span> Máximo de 10 Letras</li>
                   <li className="flex items-center gap-3"><span className="text-green-500">✓</span> Máximo de 1 Repertório</li>
-                  <li className="flex items-center gap-3 text-gray-400 line-through"><span className="text-gray-400">✗</span> Importação Web (LRCLIB)</li>
-                  <li className="flex items-center gap-3 text-gray-400 line-through"><span className="text-gray-400">✗</span> Sincronia de Timecode</li>
+                  <li className="flex items-center gap-3 text-gray-400"><span className="text-gray-400">✗</span> Apenas Leitura em Convites</li>
+                  <li className="flex items-center gap-3 text-gray-400 line-through"><span className="text-gray-400">✗</span> Ferramentas Avançadas (PRO)</li>
                 </ul>
              </div>
              <div className="w-full md:w-1/3 flex md:justify-end mt-6 md:mt-0">
@@ -48,10 +48,10 @@ export default function Pricing() {
              </div>
              <div className="w-full md:w-1/3">
                 <ul className="space-y-4 font-bold text-lg text-black">
-                  <li className="flex items-center gap-3"><span className="text-black">✓</span> Músicas Ilimitadas</li>
+                  <li className="flex items-center gap-3"><span className="text-black">✓</span> Músicas e Letras Ilimitadas</li>
                   <li className="flex items-center gap-3"><span className="text-black">✓</span> Repertórios Ilimitados</li>
-                  <li className="flex items-center gap-3"><span className="text-black">✓</span> Busca Online (LRCLIB)</li>
-                  <li className="flex items-center gap-3"><span className="text-black">✓</span> Acesso Offline</li>
+                  <li className="flex items-center gap-3"><span className="text-black">✓</span> Compartilhamento de Links</li>
+                  <li className="flex items-center gap-3"><span className="text-black">✓</span> Edição Colab na Banda</li>
                 </ul>
              </div>
              <div className="w-full md:w-1/3 flex md:justify-end mt-6 md:mt-0">
@@ -74,10 +74,10 @@ export default function Pricing() {
              </div>
              <div className="w-full md:w-1/3">
                 <ul className="space-y-4 font-bold text-lg text-gray-200">
-                  <li className="flex items-center gap-3"><span className="text-yellow-400">✓</span> Tudo do plano Basic</li>
-                  <li className="flex items-center gap-3"><span className="text-yellow-400">✓</span> Colaboração com a Banda</li>
-                  <li className="flex items-center gap-3"><span className="text-yellow-400">✓</span> Exportação de Roteiros</li>
-                  <li className="flex items-center gap-3"><span className="text-yellow-400">✓</span> Editor de Timecode Avançado</li>
+                  <li className="flex items-center gap-3"><span className="text-yellow-400">✓</span> Sincronização Pré-Show (Offline)</li>
+                  <li className="flex items-center gap-3"><span className="text-yellow-400">✓</span> Busca na Web & Timecode</li>
+                  <li className="flex items-center gap-3"><span className="text-yellow-400">✓</span> Separadores de Setlist</li>
+                  <li className="flex items-center gap-3"><span className="text-yellow-400">✓</span> Geração de PDFs (Impressão)</li>
                 </ul>
              </div>
              <div className="w-full md:w-1/3 flex md:justify-end mt-6 md:mt-0">
