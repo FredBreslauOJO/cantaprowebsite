@@ -5,7 +5,7 @@ import { BookOpen } from "lucide-react";
 // Importando seus módulos isolados
 import BemVindo from "./conteudos/BemVindo";
 import Instalacao from "./conteudos/Instalacao";
-import Conta from "./conteudos/Conta"; // <--- NOVO ARQUIVO AQUI
+import Conta from "./conteudos/Conta";
 import Basico from "./conteudos/Basico";
 import Avancado from "./conteudos/Avancado";
 import Cifras from "./conteudos/Cifras";
@@ -16,14 +16,24 @@ export default function TutorialClient() {
   const renderActiveContent = () => {
     switch (activeTab) {
       case "bem-vindo": return <BemVindo />;
+      
       case "instalacao": return <Instalacao />;
       case "instalacao-ios": return <Instalacao subTab="ios" />;
       case "instalacao-android": return <Instalacao subTab="android" />;
       case "instalacao-pc": return <Instalacao subTab="pc" />;
-      case "conta": return <Conta />; // <--- ROTA NOVA AQUI
+      
+      case "conta": return <Conta />;
       case "basico": return <Basico />;
+      
       case "avancado": return <Avancado />;
+      case "avancado-compartilhar": return <Avancado subTab="compartilhar" />;
+      case "avancado-pdf": return <Avancado subTab="pdf" />;
+      case "avancado-busca": return <Avancado subTab="busca" />;
+      case "avancado-offline": return <Avancado subTab="offline" />;
+      case "avancado-timecode": return <Avancado subTab="timecode" />;
+      
       case "cifras": return <Cifras />;
+      
       default: return <BemVindo />;
     }
   };
@@ -37,7 +47,7 @@ export default function TutorialClient() {
   return (
     <div className="flex flex-col w-full bg-white text-black font-sans antialiased">
       
-      {/* SESSÃO HERO (MANTIDA IGUAL) */}
+      {/* SESSÃO HERO */}
       <section className="bg-yellow-400 border-b-8 border-black py-16 px-6">
         <div className="max-w-4xl mx-auto flex flex-col items-center">
           <div className="inline-block bg-black text-yellow-400 border-4 border-black font-black text-xs uppercase tracking-widest px-4 py-1 mb-6 shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]">
@@ -92,10 +102,20 @@ export default function TutorialClient() {
             <div>
               <h3 className="font-black text-xs text-gray-400 uppercase tracking-widest mb-2">Treinamento Base</h3>
               <ul className="space-y-1">
-                {/* O MENU AGORA TEM AS DUAS ABAS SEPARADAS! */}
                 <button onClick={() => setActiveTab("conta")} className={getMenuClass("conta")}>Criando sua Conta</button>
                 <button onClick={() => setActiveTab("basico")} className={getMenuClass("basico")}>O Processo Básico</button>
-                <button onClick={() => setActiveTab("avancado")} className={getMenuClass("avancado")}>Recursos e Ferramentas (PRO)</button>
+                
+                <div className="pt-2">
+                  <button onClick={() => setActiveTab("avancado")} className={getMenuClass("avancado")}>Recursos Avançados</button>
+                  {/* SUB-MENU ANINHADO DOS RECURSOS */}
+                  <div className="flex flex-col items-start border-l-2 border-gray-200 ml-2 mt-1 space-y-1">
+                    <button onClick={() => setActiveTab("avancado-compartilhar")} className={getMenuClass("avancado-compartilhar", true)}>↳ Compartilhar Link</button>
+                    <button onClick={() => setActiveTab("avancado-pdf")} className={getMenuClass("avancado-pdf", true)}>↳ Impressão em PDF</button>
+                    <button onClick={() => setActiveTab("avancado-busca")} className={getMenuClass("avancado-busca", true)}>↳ Busca na Web</button>
+                    <button onClick={() => setActiveTab("avancado-offline")} className={getMenuClass("avancado-offline", true)}>↳ Modo Offline</button>
+                    <button onClick={() => setActiveTab("avancado-timecode")} className={getMenuClass("avancado-timecode", true)}>↳ Editor de Timecode</button>
+                  </div>
+                </div>
               </ul>
             </div>
 
