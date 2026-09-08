@@ -1,3 +1,4 @@
+import HomeMotion from "@/components/HomeMotion";
 import Hero from "@/components/Hero";
 import WebAppTech from "@/components/WebAppTech"; 
 import Features from "@/components/Features";
@@ -10,7 +11,7 @@ import Partners from "@/components/Partners";
 
 export default function Home() {
   return (
-    <div className="flex flex-col w-full">
+    <HomeMotion>
       <Hero />
       <WebAppTech /> 
       <Features />
@@ -23,6 +24,6 @@ export default function Home() {
       <Pricing />
       <Faq />
       <Partners />
-    </div>
+    </HomeMotion>
   );
 }

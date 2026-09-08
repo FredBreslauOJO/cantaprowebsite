@@ -1,6 +1,6 @@
 "use client";
-import { useState } from "react";
-import { BookOpen } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
 
 // Importando seus módulos isolados
 import BemVindo from "./conteudos/BemVindo";
@@ -10,8 +10,86 @@ import Basico from "./conteudos/Basico";
 import Avancado from "./conteudos/Avancado";
 import Cifras from "./conteudos/Cifras";
 
+const topics = [
+  {
+    "id": "bem-vindo",
+    "label": "Bem-vindo ao CANTA.PRO"
+  },
+  {
+    "id": "instalacao",
+    "label": "Instalação (PWA)"
+  },
+  {
+    "id": "instalacao-ios",
+    "label": "iPhone e iPad (iOS)"
+  },
+  {
+    "id": "instalacao-android",
+    "label": "Celulares Android"
+  },
+  {
+    "id": "instalacao-pc",
+    "label": "Computadores (Chrome/Edge)"
+  },
+  {
+    "id": "conta",
+    "label": "Criando sua Conta"
+  },
+  {
+    "id": "basico",
+    "label": "O Processo Básico"
+  },
+  {
+    "id": "avancado",
+    "label": "Recursos Avançados"
+  },
+  {
+    "id": "avancado-compartilhar",
+    "label": "Compartilhar Link"
+  },
+  {
+    "id": "avancado-pdf",
+    "label": "Impressão em PDF"
+  },
+  {
+    "id": "avancado-busca",
+    "label": "Busca na Web"
+  },
+  {
+    "id": "avancado-offline",
+    "label": "Modo Offline"
+  },
+  {
+    "id": "avancado-timecode",
+    "label": "Editor de Timecode"
+  },
+  {
+    "id": "cifras",
+    "label": "Bônus: Suporte para Cifras"
+  }
+];
+
 export default function TutorialClient() {
   const [activeTab, setActiveTab] = useState("bem-vindo");
+  const contentRef = useRef<HTMLElement>(null);
+  const hasNavigated = useRef(false);
+  const topicIndex = topics.findIndex(topic => topic.id === activeTab);
+  const previousTopic = topics[topicIndex - 1];
+  const nextTopic = topics[topicIndex + 1];
+
+  const navigateTopic = (id: string) => {
+    hasNavigated.current = true;
+    setActiveTab(id);
+  };
+
+  useEffect(() => {
+    if (!hasNavigated.current) return;
+    contentRef.current?.focus({ preventScroll: true });
+    contentRef.current?.scrollIntoView({
+      behavior: 'instant',
+      block: 'start',
+    });
+  }, [activeTab]);
 
   const renderActiveContent = () => {
     switch (activeTab) {
@@ -86,14 +164,14 @@ export default function TutorialClient() {
             <div>
               <h3 className="font-black text-xs text-gray-400 uppercase tracking-widest mb-2">Introdução</h3>
               <ul className="space-y-1">
-                <button onClick={() => setActiveTab("bem-vindo")} className={getMenuClass("bem-vindo")}>Bem-vindo ao CANTA.PRO</button>
+                <button aria-current={activeTab === "bem-vindo" ? "step" : undefined} onClick={() => navigateTopic("bem-vindo")} className={getMenuClass("bem-vindo")}>Bem-vindo ao CANTA.PRO</button>
                 
                 <div className="pt-2">
-                  <button onClick={() => setActiveTab("instalacao")} className={getMenuClass("instalacao")}>Instalação (PWA)</button>
+                  <button aria-current={activeTab === "instalacao" ? "step" : undefined} onClick={() => navigateTopic("instalacao")} className={getMenuClass("instalacao")}>Instalação (PWA)</button>
                   <div className="flex flex-col items-start border-l-2 border-gray-200 ml-2 mt-1 space-y-1">
-                    <button onClick={() => setActiveTab("instalacao-ios")} className={getMenuClass("instalacao-ios", true)}>↳ iPhone e iPad (iOS)</button>
-                    <button onClick={() => setActiveTab("instalacao-android")} className={getMenuClass("instalacao-android", true)}>↳ Celulares Android</button>
-                    <button onClick={() => setActiveTab("instalacao-pc")} className={getMenuClass("instalacao-pc", true)}>↳ Computadores (Chrome/Edge)</button>
+                    <button aria-current={activeTab === "instalacao-ios" ? "step" : undefined} onClick={() => navigateTopic("instalacao-ios")} className={getMenuClass("instalacao-ios", true)}>↳ iPhone e iPad (iOS)</button>
+                    <button aria-current={activeTab === "instalacao-android" ? "step" : undefined} onClick={() => navigateTopic("instalacao-android")} className={getMenuClass("instalacao-android", true)}>↳ Celulares Android</button>
+                    <button aria-current={activeTab === "instalacao-pc" ? "step" : undefined} onClick={() => navigateTopic("instalacao-pc")} className={getMenuClass("instalacao-pc", true)}>↳ Computadores (Chrome/Edge)</button>
                   </div>
                 </div>
               </ul>
@@ -102,18 +180,18 @@ export default function TutorialClient() {
             <div>
               <h3 className="font-black text-xs text-gray-400 uppercase tracking-widest mb-2">Treinamento Base</h3>
               <ul className="space-y-1">
-                <button onClick={() => setActiveTab("conta")} className={getMenuClass("conta")}>Criando sua Conta</button>
-                <button onClick={() => setActiveTab("basico")} className={getMenuClass("basico")}>O Processo Básico</button>
+                <button aria-current={activeTab === "conta" ? "step" : undefined} onClick={() => navigateTopic("conta")} className={getMenuClass("conta")}>Criando sua Conta</button>
+                <button aria-current={activeTab === "basico" ? "step" : undefined} onClick={() => navigateTopic("basico")} className={getMenuClass("basico")}>O Processo Básico</button>
                 
                 <div className="pt-2">
-                  <button onClick={() => setActiveTab("avancado")} className={getMenuClass("avancado")}>Recursos Avançados</button>
+                  <button aria-current={activeTab === "avancado" ? "step" : undefined} onClick={() => navigateTopic("avancado")} className={getMenuClass("avancado")}>Recursos Avançados</button>
                   {/* SUB-MENU ANINHADO DOS RECURSOS */}
                   <div className="flex flex-col items-start border-l-2 border-gray-200 ml-2 mt-1 space-y-1">
-                    <button onClick={() => setActiveTab("avancado-compartilhar")} className={getMenuClass("avancado-compartilhar", true)}>↳ Compartilhar Link</button>
-                    <button onClick={() => setActiveTab("avancado-pdf")} className={getMenuClass("avancado-pdf", true)}>↳ Impressão em PDF</button>
-                    <button onClick={() => setActiveTab("avancado-busca")} className={getMenuClass("avancado-busca", true)}>↳ Busca na Web</button>
-                    <button onClick={() => setActiveTab("avancado-offline")} className={getMenuClass("avancado-offline", true)}>↳ Modo Offline</button>
-                    <button onClick={() => setActiveTab("avancado-timecode")} className={getMenuClass("avancado-timecode", true)}>↳ Editor de Timecode</button>
+                    <button aria-current={activeTab === "avancado-compartilhar" ? "step" : undefined} onClick={() => navigateTopic("avancado-compartilhar")} className={getMenuClass("avancado-compartilhar", true)}>↳ Compartilhar Link</button>
+                    <button aria-current={activeTab === "avancado-pdf" ? "step" : undefined} onClick={() => navigateTopic("avancado-pdf")} className={getMenuClass("avancado-pdf", true)}>↳ Impressão em PDF</button>
+                    <button aria-current={activeTab === "avancado-busca" ? "step" : undefined} onClick={() => navigateTopic("avancado-busca")} className={getMenuClass("avancado-busca", true)}>↳ Busca na Web</button>
+                    <button aria-current={activeTab === "avancado-offline" ? "step" : undefined} onClick={() => navigateTopic("avancado-offline")} className={getMenuClass("avancado-offline", true)}>↳ Modo Offline</button>
+                    <button aria-current={activeTab === "avancado-timecode" ? "step" : undefined} onClick={() => navigateTopic("avancado-timecode")} className={getMenuClass("avancado-timecode", true)}>↳ Editor de Timecode</button>
                   </div>
                 </div>
               </ul>
@@ -122,7 +200,7 @@ export default function TutorialClient() {
             <div>
               <h3 className="font-black text-xs text-gray-400 uppercase tracking-widest mb-2">Dica Extra</h3>
               <ul className="space-y-1">
-                <button onClick={() => setActiveTab("cifras")} className={getMenuClass("cifras")}>Bônus: Suporte para Cifras</button>
+                <button aria-current={activeTab === "cifras" ? "step" : undefined} onClick={() => navigateTopic("cifras")} className={getMenuClass("cifras")}>Bônus: Suporte para Cifras</button>
               </ul>
             </div>
 
@@ -130,9 +208,26 @@ export default function TutorialClient() {
         </aside>
 
         {/* CONTAINER CENTRAL DOS CONTEÚDOS */}
-        <main className="flex-1 p-6 md:p-12 bg-white relative">
+        <section ref={contentRef} tabIndex={-1} aria-label={topics[topicIndex].label} className="tutorial-content flex-1 min-w-0 p-6 md:p-12 bg-white relative">
           {renderActiveContent()}
-        </main>
+          <nav aria-label="Navegação entre tópicos" className="tutorial-pagination mt-16 border-t-4 border-black pt-8">
+            <p className="text-xs font-black uppercase tracking-widest text-gray-500 mb-5" aria-live="polite">Tópico {topicIndex + 1} de {topics.length}</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {previousTopic ? (
+                <button onClick={() => navigateTopic(previousTopic.id)} className="topic-button text-left">
+                  <ArrowLeft size={24} aria-hidden="true" />
+                  <span><span className="block text-xs uppercase tracking-widest mb-1">Anterior</span><span className="font-black">{previousTopic.label}</span></span>
+                </button>
+              ) : <div className="hidden sm:block" />}
+              {nextTopic ? (
+                <button onClick={() => navigateTopic(nextTopic.id)} className="topic-button topic-button-next text-left">
+                  <span className="flex-1"><span className="block text-xs uppercase tracking-widest mb-1">Próximo</span><span className="font-black">{nextTopic.label}</span></span>
+                  <ArrowRight size={24} aria-hidden="true" />
+                </button>
+              ) : <p className="flex items-center font-black text-lg">Você chegou ao último tópico.</p>}
+            </div>
+          </nav>
+        </section>
         
       </div>
     </div>

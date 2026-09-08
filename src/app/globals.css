@@ -17,3 +17,70 @@ body {
 .card-brutal {
   @apply bg-white border-4 border-black rounded-none p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-transform hover:-translate-y-1 hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)];
 }
+/* Keep the rotated ribbon in normal flow, with room for its tilted edges. */
+.platform-ribbon-stage {
+  padding-block: calc(2rem + 2.5vw);
+  margin-block: 1rem 2rem;
+  overflow: clip;
+}
+.platform-ribbon {
+  width: calc(100% + 4rem);
+  margin-left: -2rem;
+  transform: rotate(-2deg);
+}
+.animate-marquee {
+  width: max-content;
+  animation: platform-marquee 32s linear infinite;
+  line-height: 1.5;
+}
+.platform-ribbon-stage:hover .animate-marquee { animation-play-state: paused; }
+@keyframes platform-marquee { to { transform: translateX(-50%); } }
+
+.tutorial-content { scroll-margin-top: 7.5rem; }
+.tutorial-content:focus { outline: none; }
+.topic-button {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 3px solid #000;
+  border-radius: 1rem;
+  background: white;
+  box-shadow: 5px 5px 0 #000;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+  cursor: pointer;
+}
+.topic-button svg { flex-shrink: 0; }
+.topic-button-next { background: #facc15; }
+.topic-button:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 #000; }
+.topic-button:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 #000; }
+.topic-button:focus-visible { outline: 3px solid #2563eb; outline-offset: 5px; }
+
+/* Animate visual layers, leaving section layout and sticky plan cards intact. */
+.home-experience { overflow-x: clip; }
+.home-experience > section { scroll-margin-top: 7rem; }
+.motion-enabled > section:first-child video {
+  transform: translateY(var(--hero-shift, 0px)) scale(1.16);
+}
+.parallax-heading { translate: 0 var(--heading-shift, 0px); }
+.home-experience h2 { position: relative; }
+.home-experience h2::after {
+  content: '';
+  display: block;
+  width: 4rem;
+  height: 0.65rem;
+  background: currentColor;
+  margin: 1.5rem auto 0;
+  transform: rotate(-4deg);
+  box-shadow: 5px 5px 0 #facc15;
+}
+.home-experience #features h2::after { box-shadow: 5px 5px 0 white; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .home-experience *, .home-experience *::before, .home-experience *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .topic-button { transition: none; }
+}
+.home-experience h2:has(+ p) { margin-bottom: 2.5rem; }
