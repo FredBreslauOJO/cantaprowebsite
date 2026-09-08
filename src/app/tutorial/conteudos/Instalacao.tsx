@@ -12,7 +12,7 @@ export default function Instalacao({ subTab }: { subTab?: string }) {
         </p>
         <div className="bg-gray-100 p-6 border-l-8 border-yellow-400 rounded-r-xl mb-10 text-gray-700">
           <h4 className="font-black text-black uppercase tracking-widest text-sm mb-2">Por que Instalar?</h4>
-          <p className="font-medium">Um PWA instalado funciona como um app nativo: remove as barras de endereço do navegador, impede interrupções de outras abas e <strong className="text-black font-black">gerencia muito melhor os arquivos offline</strong>, garantindo total segurança se a internet cair.</p>
+          <p className="font-medium">Um PWA instalado funciona como um app nativo: remove as barras de endereço do navegador, oferece acesso direto pela tela inicial. Para usar sem internet, abra e teste seus repertórios previamente no mesmo aparelho.</p>
         </div>
 
         <div className="space-y-16">

@@ -5,14 +5,14 @@ export default function Features() {
     {
       icon: <Search size={36} strokeWidth={2.5} />,
       title: "Importação Online",
-      badge: "Exclusivo PRO",
-      description: "Busque por nome e artista na nossa base web e a música vem completa direto pro seu app. Esqueça a digitação manual."
+      badge: "Basic e Pro",
+      description: "Busque letras por título e artista. Importe texto e, quando disponíveis na fonte, tempos já marcados. A busca não importa cifras."
     },
     {
       icon: <Zap size={36} strokeWidth={2.5} />,
-      title: "Teleprompter & Timecode",
-      badge: "Auto-Sync PRO",
-      description: "O app rola a letra individualmente no seu aparelho no tempo exato da música. O fim dos brancos na hora de cantar."
+      title: "Teleprompter no Palco",
+      badge: "Rolagem em todos os planos",
+      description: "Controle a velocidade e o tamanho da letra no seu aparelho. No Pro, edite também os tempos de cada bloco de texto."
     },
     {
       icon: <Music size={36} strokeWidth={2.5} />,
@@ -24,7 +24,7 @@ export default function Features() {
       icon: <Users size={36} strokeWidth={2.5} />,
       title: "Colaboração em Nuvem",
       badge: "Plano Basic e Pro",
-      description: "Compartilhe o banco de dados. Alterou o repertório? O painel é atualizado e toda a banda acessa a lista atualizada."
+      description: "Basic e Pro permitem enviar convites e editar repertórios compartilhados. Convidados Free têm acesso de leitura; cada pessoa controla seu teleprompter."
     }
   ];
 
@@ -33,10 +33,10 @@ export default function Features() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-20">
           <h2 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-black drop-shadow-[4px_4px_0px_rgba(255,255,255,1)]">
-            Chega de Amadorismo
+            Seu Show Organizado
           </h2>
           <p className="text-black font-black tracking-widest uppercase text-xl">
-            As ferramentas digitais para um show organizado e sem erros.
+            Prepare o repertório e tenha suas letras à vista no palco.
           </p>
         </div>
 

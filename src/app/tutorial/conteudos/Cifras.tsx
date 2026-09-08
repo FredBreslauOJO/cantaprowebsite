@@ -8,7 +8,7 @@ export default function Cifras() {
           <Guitar size={28} className="text-yellow-500 shrink-0" /> Bônus: Suporte para Cifras
         </h3>
         <p className="text-lg leading-relaxed text-gray-700 mb-6">
-          O CANTA.PRO suporta <strong className="text-black font-black">Cifras</strong> perfeitamente. Basta colar as suas cifras no campo de texto da letra. Você também pode quebrar as cifras em blocos no Editor de Timecode (PRO) para deixar a cifra rolar sozinha, sem precisar soltar o instrumento no palco!
+          O CANTA.PRO suporta <strong className="text-black font-black">Cifras</strong> perfeitamente. Basta colar as suas cifras no campo de texto da letra. A rolagem automática está disponível em todos os planos. No Pro, você também pode dividir o texto em blocos no Editor de Timecode e definir os tempos de cada trecho.
         </p>
         <div className="w-full bg-gray-100 border-4 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
           <div className="bg-black px-4 py-2 border-b-4 border-black flex gap-2 items-center"><div className="w-3 h-3 rounded-full bg-red-500 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-yellow-400 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-green-500 border-2 border-black"></div></div>

@@ -1,21 +1,7 @@
-"use client";
-import { useEffect, useState } from "react";
-import { supabase } from "@/lib/supabase";
+import { planFeatures } from "@/lib/plans";
 
 export default function FeatureMatrix() {
-  const [features, setFeatures] = useState<any[]>([]);
-
-  useEffect(() => {
-    const fetchFeatures = async () => {
-      const { data } = await supabase
-        .from("feature_matrix")
-        .select("*")
-        .order("display_order", { ascending: true });
-      if (data) setFeatures(data);
-    };
-    fetchFeatures();
-  }, []);
-
+  const features = planFeatures;
   const getStyleByText = (text: string) => {
     if (text.includes("Ilimitado") || text.includes("Liberado")) return "text-green-600 font-bold";
     if (text.includes("Máx.")) return "text-red-600 font-bold";
@@ -36,7 +22,7 @@ export default function FeatureMatrix() {
             <tr className="bg-black text-white uppercase font-black text-sm tracking-wider">
               <th className="p-4 border-r-2 border-black">Funcionalidade</th>
               <th className="p-4 border-r-2 border-black bg-zinc-800 text-center">Plano FREE</th>
-              <th className="p-4 border-r-2 border-black bg-zinc-700 text-center">Plano BÁSICO</th>
+              <th className="p-4 border-r-2 border-black bg-zinc-700 text-center">Plano BASIC</th>
               <th className="p-4 bg-yellow-400 text-black text-center">Plano PRO</th>
             </tr>
           </thead>
@@ -66,7 +52,7 @@ export default function FeatureMatrix() {
                 <span className={getStyleByText(row.plan_free)}>{row.plan_free}</span>
               </div>
               <div className="bg-gray-50 p-2 rounded-xl border-2 border-gray-200">
-                <span className="block text-gray-500 font-black text-[10px] uppercase tracking-wider mb-1">Básico</span>
+                <span className="block text-gray-500 font-black text-[10px] uppercase tracking-wider mb-1">Basic</span>
                 <span className={getStyleByText(row.plan_basic)}>{row.plan_basic}</span>
               </div>
               <div className="bg-yellow-400/10 p-2 rounded-xl border-2 border-yellow-400">

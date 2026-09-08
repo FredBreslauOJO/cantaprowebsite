@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'CANTA.PRO | O Teleprompter Definitivo para Músicos',
-    description: 'Descomplique seu show. Organize suas letras, crie repertórios e sincronize sua banda com a melhor ferramenta de palco.',
+    description: 'Organize letras e repertórios e acompanhe o show no teleprompter. Conheça os recursos dos planos Free, Basic e Pro.',
     url: 'https://www.canta.pro',
     siteName: 'CANTA.PRO',
     images: [
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'CANTA.PRO | O Fim da Dúvida na Hora de Cantar',
-    description: 'Baixe letras, organize seu setlist e sincronize a banda inteira no palco.',
+    description: 'Prepare suas letras, organize o setlist e controle a rolagem no seu aparelho. Conheça Free, Basic e Pro.',
     images: ['/og-image.jpg'],
   },
 };

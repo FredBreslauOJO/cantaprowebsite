@@ -30,7 +30,7 @@ export default function Hero() {
         </h1>
         
         <p className="text-lg md:text-xl lg:text-2xl font-bold text-white mb-12 max-w-3xl mx-auto drop-shadow-[0_2px_2px_rgba(0,0,0,1)] leading-relaxed">
-          Baixe letras, organize seu setlist e sincronize a banda inteira. O teleprompter inteligente que rola no tempo exato da sua performance. A mágica simplesmente acontece.
+          Organize suas letras, monte a ordem do show e acompanhe tudo em um teleprompter com rolagem ajustável. Comece no Free e escolha os recursos que fazem sentido para você.
         </p>
         
         {/* BOTÕES ADAPTÁVEIS COM LINKS DIRETOS PARA O APP */}

@@ -29,7 +29,7 @@ export default function Basico() {
           <div>
             <h4 className="font-black text-xl uppercase mb-3 text-black">Passo 2: Crie um Repertório (Setlist)</h4>
             <p className="text-base text-gray-700 leading-relaxed mb-6 font-medium">
-              Com suas letras salvas na biblioteca, vá na aba de Setlists e crie um novo repertório. Dê um nome para o evento (ex: "Show no Bar do João"). Agora, basta pesquisar e importar as letras que você já criou para dentro dessa lista. Você pode arrastar as músicas para reorganizar a ordem perfeitamente. O seu show está montado.
+              Com suas letras salvas na biblioteca, vá na aba de Setlists e crie um novo repertório. Dê um nome para o evento (ex: "Show no Bar do João"). Agora, basta pesquisar e importar as letras que você já criou para dentro dessa lista. Você pode arrastar as músicas para reorganizar a ordem perfeitamente. No Free, o limite é de 1 repertório no total, incluindo os recebidos por convite. Basic e Pro permitem repertórios ilimitados.
             </p>
             <div className="w-full bg-gray-100 border-4 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
               <div className="bg-black px-4 py-2 border-b-4 border-black flex gap-2 items-center"><div className="w-3 h-3 rounded-full bg-red-500 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-yellow-400 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-green-500 border-2 border-black"></div></div>

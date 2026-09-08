@@ -27,21 +27,21 @@ export default function AllFeatures() {
                   A porta de entrada
                 </h3>
                 <p className="text-base font-bold text-gray-500 leading-relaxed">
-                  Para o músico testar a interface do aplicativo e organizar shows rápidos na mão.
+                  Para começar com suas letras, um repertório e o teleprompter no palco.
                 </p>
               </div>
               <div className="md:w-2/3 grid sm:grid-cols-2 gap-8">
                 <div>
                   <h4 className="font-black text-xl uppercase mb-2 text-red-600">Máximo 10 Músicas</h4>
-                  <p className="text-sm font-bold text-gray-700">Espaço contido para você testar a interface do aplicativo antes de migrar todo o seu material.</p>
+                  <p className="text-sm font-bold text-gray-700">Cadastre até 10 letras na biblioteca. Você pode digitar ou colar o seu conteúdo.</p>
                 </div>
                 <div>
                   <h4 className="font-black text-xl uppercase mb-2 text-red-600">1 Único Repertório</h4>
-                  <p className="text-sm font-bold text-gray-700">Crie 1 setlist básico para testar a plataforma. Se for convidado, apenas leitura é permitida.</p>
+                  <p className="text-sm font-bold text-gray-700">Mantenha 1 repertório no total: próprio ou recebido por convite. Em repertórios de outras pessoas, seu acesso é de leitura.</p>
                 </div>
                 <div>
-                  <h4 className="font-black text-xl uppercase mb-2 text-gray-400">Ferramentas Bloqueadas</h4>
-                  <p className="text-sm font-bold text-gray-500">As letras e cifras devem ser digitadas manualmente. A rolagem do teleprompter é estritamente manual.</p>
+                  <h4 className="font-black text-xl uppercase mb-2 text-gray-400">Teleprompter Incluído</h4>
+                  <p className="text-sm font-bold text-gray-500">Leia suas letras com rolagem automática, ajuste de velocidade e tamanho de fonte. A edição de timecodes é exclusiva do Pro.</p>
                 </div>
               </div>
             </div>
@@ -52,27 +52,27 @@ export default function AllFeatures() {
             <div className="flex flex-col md:flex-row gap-12 items-start">
               <div className="md:w-1/3">
                 <div className="inline-flex items-center gap-2 bg-black text-yellow-400 font-black text-xs uppercase tracking-widest px-5 py-2.5 border-2 border-black rounded-full mb-6 shadow-[2px_2px_0px_0px_rgba(255,255,255,1)]">
-                  <Zap size={16} /> Básico
+                  <Zap size={16} /> Basic
                 </div>
                 <h3 className="text-4xl md:text-5xl font-black uppercase tracking-tight leading-none mb-4 text-black">
-                  Segurança & Liberdade
+                  Mais Repertório
                 </h3>
                 <p className="text-base font-bold text-black/80 leading-relaxed">
-                  Para o músico que quer gerenciar toda sua vida musical sem limitações de espaço.
+                  Para reunir sua biblioteca e organizar repertórios com a banda.
                 </p>
               </div>
               <div className="md:w-2/3 grid sm:grid-cols-2 gap-8">
                 <div>
-                  <h4 className="font-black text-xl uppercase mb-2 flex items-center gap-2">Limites Zerados <Zap size={20}/></h4>
-                  <p className="text-sm font-bold text-gray-900">Cadastre infinitas músicas e crie quantos setlists quiser para todas as suas bandas e eventos.</p>
+                  <h4 className="font-black text-xl uppercase mb-2 flex items-center gap-2">Letras e Setlists Ilimitados <Zap size={20}/></h4>
+                  <p className="text-sm font-bold text-gray-900">Cadastre músicas e crie repertórios sem os limites de quantidade do Free.</p>
                 </div>
                 <div>
                   <h4 className="font-black text-xl uppercase mb-2 flex items-center gap-2">Compartilhamento <Zap size={20}/></h4>
-                  <p className="text-sm font-bold text-gray-900">Gere links de convite e adicione outros membros para acessarem e editarem o roteiro junto com você.</p>
+                  <p className="text-sm font-bold text-gray-900">Envie convites para seus repertórios. Participantes Basic e Pro podem editar; convidados Free podem ler, dentro do limite do plano deles.</p>
                 </div>
                 <div>
-                  <h4 className="font-black text-xl uppercase mb-2 flex items-center gap-2">Teleprompter Nativo <Zap size={20}/></h4>
-                  <p className="text-sm font-bold text-gray-900">Acesse o Modo Performance com alto contraste e rolagem manual em tela cheia (Wake-Lock ativo).</p>
+                  <h4 className="font-black text-xl uppercase mb-2 flex items-center gap-2">Importação de Letras <Zap size={20}/></h4>
+                  <p className="text-sm font-bold text-gray-900">Busque por título e artista e importe letras para a biblioteca. Algumas versões incluem tempos já marcados; editar esses tempos exige Pro.</p>
                 </div>
               </div>
             </div>
@@ -89,21 +89,21 @@ export default function AllFeatures() {
                   Ferramentas Avançadas
                 </h3>
                 <p className="text-base font-bold text-gray-400 leading-relaxed">
-                  Automações completas, sincronia perfeita e contingência física 100% offline.
+                  Tudo do Basic, com edição de tempos, separadores e exportação do roteiro para o palco.
                 </p>
               </div>
               <div className="md:w-2/3 grid sm:grid-cols-2 gap-8">
                 <div>
-                  <h4 className="font-black text-xl uppercase mb-2 text-yellow-400 flex items-center gap-2">Busca na Web <Crown size={20}/></h4>
-                  <p className="text-sm font-bold text-gray-300">Esqueça a digitação. Importe letras e cifras completas diretamente dos maiores bancos de dados globais.</p>
+                  <h4 className="font-black text-xl uppercase mb-2 text-yellow-400 flex items-center gap-2">Tudo do Basic <Crown size={20}/></h4>
+                  <p className="text-sm font-bold text-gray-300">Mantenha as letras e repertórios ilimitados, a busca online e a colaboração do Basic, com as ferramentas Pro para preparar sua apresentação.</p>
                 </div>
                 <div>
                   <h4 className="font-black text-xl uppercase mb-2 text-yellow-400 flex items-center gap-2">Sync Pré-Show Offline <Crown size={20}/></h4>
-                  <p className="text-sm font-bold text-gray-300">Baixe todo o seu banco de dados para a memória (cache) do dispositivo e faça o show mesmo sem Wi-Fi.</p>
+                  <p className="text-sm font-bold text-gray-300">O Pro inclui sincronização pré-show. Antes da apresentação, abra cada repertório online e confira a leitura sem conexão no mesmo aparelho.</p>
                 </div>
                 <div>
                   <h4 className="font-black text-xl uppercase mb-2 text-yellow-400 flex items-center gap-2">Editor de Timecode <Crown size={20}/></h4>
-                  <p className="text-sm font-bold text-gray-300">Fatie a letra em blocos com tempos exatos. O teleprompter rola sozinho no ritmo da música.</p>
+                  <p className="text-sm font-bold text-gray-300">Defina o início e o fim de cada bloco de letra e adicione notas de palco. A rolagem segue esses tempos; não acompanha o áudio ao vivo.</p>
                 </div>
                 <div>
                   <h4 className="font-black text-xl uppercase mb-2 text-yellow-400 flex items-center gap-2">Separadores & PDF <Crown size={20}/></h4>

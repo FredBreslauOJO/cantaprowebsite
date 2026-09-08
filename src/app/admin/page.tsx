@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import FeatureMatrix from "@/components/FeatureMatrix";
 import { supabase } from "@/lib/supabase";
 
 const TICKET_STATUSES = ["Aberto", "Em Andamento", "Resolvido", "Cancelado"];
@@ -9,7 +10,7 @@ export default function AdminPanel() {
   const [senha, setSenha] = useState("");
   const [contatos, setContatos] = useState<any[]>([]);
   const [faq, setFaq] = useState<any[]>([]);
-  const [matrix, setMatrix] = useState<any[]>([]);
+
   
   // Abas Principais
   const [abaAtiva, setAbaAtiva] = useState("contatos");
@@ -28,8 +29,7 @@ export default function AdminPanel() {
     const { data: dadosFaq } = await supabase.from("faq").select("*").order("display_order", { ascending: true });
     if (dadosFaq) setFaq(dadosFaq);
 
-    const { data: dadosMatrix } = await supabase.from("feature_matrix").select("*").order("display_order", { ascending: true });
-    if (dadosMatrix) setMatrix(dadosMatrix);
+
   };
 
   useEffect(() => {
@@ -39,24 +39,6 @@ export default function AdminPanel() {
   // ==========================================
   // FUNÇÕES DA TABELA DE PLANOS (MATRIX)
   // ==========================================
-  const handleUpdateMatrixRow = async (id: number, campos: any) => {
-    await supabase.from("feature_matrix").update(campos).eq("id", id);
-    setMatrix(matrix.map(m => m.id === id ? { ...m, ...campos } : m));
-  };
-
-  const handleAddMatrixRow = async () => {
-    const novaLinha = { feature_name: "Nova Funcionalidade", plan_free: "Não", plan_basic: "Não", plan_pro: "Sim", display_order: matrix.length + 1 };
-    const { data } = await supabase.from("feature_matrix").insert([novaLinha]).select();
-    if (data) setMatrix([...matrix, data[0]]);
-  };
-
-  const handleDeleteMatrixRow = async (id: number) => {
-    if (confirm("Deseja mesmo excluir esta linha da tabela?")) {
-      await supabase.from("feature_matrix").delete().eq("id", id);
-      setMatrix(matrix.filter(row => row.id !== id));
-    }
-  };
-
   // ==========================================
   // FUNÇÕES DO FAQ
   // ==========================================
@@ -247,56 +229,11 @@ export default function AdminPanel() {
         {/* ABA: PLANOS (FEATURE MATRIX) */}
         {/* ========================================== */}
         {abaAtiva === "matrix" && (
-           <div className="space-y-6 animate-in fade-in duration-300">
-              <div className="flex justify-between items-center bg-white p-4 border-4 border-black rounded-2xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                <h2 className="text-2xl font-black uppercase">Tabela de Planos</h2>
-                <button onClick={handleAddMatrixRow} className="btn-brutal !px-4 !py-2 text-sm rounded-xl !bg-black !text-white hover:!bg-yellow-400 hover:!text-black transition-colors">
-                  + Adicionar Linha
-                </button>
-              </div>
-              
-              <div className="grid gap-4">
-                {matrix.map(m => (
-                  <div key={m.id} className="card-brutal p-6 rounded-2xl bg-white border-4 border-black grid md:grid-cols-5 gap-4 items-end shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                    <div className="md:col-span-2">
-                      <label className="text-xs font-black uppercase tracking-widest text-gray-500 block mb-1">Funcionalidade</label>
-                      <input 
-                        type="text" value={m.feature_name} 
-                        onChange={(e) => handleUpdateMatrixRow(m.id, { feature_name: e.target.value })}
-                        className="w-full border-2 border-black p-3 font-bold text-sm rounded-xl outline-none focus:border-yellow-400 bg-white"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-xs font-black uppercase tracking-widest text-gray-500 block mb-1">Free</label>
-                      <input 
-                        type="text" value={m.plan_free} 
-                        onChange={(e) => handleUpdateMatrixRow(m.id, { plan_free: e.target.value })}
-                        className="w-full border-2 border-black p-3 font-bold text-sm rounded-xl outline-none focus:border-yellow-400 bg-white"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-xs font-black uppercase tracking-widest text-gray-500 block mb-1">Basic</label>
-                      <input 
-                        type="text" value={m.plan_basic} 
-                        onChange={(e) => handleUpdateMatrixRow(m.id, { plan_basic: e.target.value })}
-                        className="w-full border-2 border-black p-3 font-bold text-sm rounded-xl outline-none focus:border-yellow-400 bg-white"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-xs font-black uppercase tracking-widest text-gray-500 block mb-1">Pro</label>
-                      <input 
-                        type="text" value={m.plan_pro} 
-                        onChange={(e) => handleUpdateMatrixRow(m.id, { plan_pro: e.target.value })}
-                        className="w-full border-2 border-black p-3 font-bold text-sm rounded-xl outline-none focus:border-yellow-400 bg-white"
-                      />
-                    </div>
-                    <button onClick={() => handleDeleteMatrixRow(m.id)} className="md:col-span-5 text-red-600 font-bold text-sm text-right hover:underline mt-2">
-                      Excluir Linha
-                    </button>
-                  </div>
-                ))}
-              </div>
-           </div>
+          <div className="space-y-6">
+            <h2 className="text-2xl font-black uppercase">Tabela de Planos</h2>
+            <p>A comparação abaixo é compartilhada pela página inicial e pelo tutorial. Os textos dos planos agora são mantidos no website para que as duas páginas sejam atualizadas juntas.</p>
+            <FeatureMatrix />
+          </div>
         )}
 
         {/* ========================================== */}

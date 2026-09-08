@@ -17,9 +17,9 @@ export default function Avancado({ subTab }: { subTab?: string }) {
             {/* COMPARTILHAR */}
             {(!subTab || subTab === 'compartilhar') && (
               <div id="compartilhar" className="scroll-mt-10">
-                <h4 className="font-black text-xl uppercase mb-3 flex items-center gap-2"><Share2 size={20}/> Compartilhar via Link</h4>
+                <h4 className="font-black text-xl uppercase mb-3 flex items-center gap-2"><Share2 size={20}/> Compartilhar via Link — Basic e Pro</h4>
                 <p className="text-base text-gray-700 leading-relaxed mb-6">
-                  Chega de mandar arquivos de texto no grupo da banda. O aplicativo gera um link exclusivo do seu repertório. Você manda isso por WhatsApp, e-mail ou Telegram. A pessoa clica, se junta à sua playlist e pronto: a colaboração está rolando! Se você alterar a ordem das músicas, todo mundo vê a mudança na hora.
+                  Nos planos Basic e Pro, copie o convite do repertório e envie para sua banda. Quem recebe precisa entrar na conta para aceitar. Convidados Free podem ler, dentro do limite de 1 repertório total; Basic e Pro podem colaborar na edição. Atualize o repertório com internet para carregar as mudanças. A rolagem é individual em cada aparelho.
                 </p>
                 <div className="w-full bg-gray-100 border-4 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
                   <div className="bg-black px-4 py-2 border-b-4 border-black flex gap-2 items-center"><div className="w-3 h-3 rounded-full bg-red-500 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-yellow-400 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-green-500 border-2 border-black"></div></div>
@@ -31,7 +31,7 @@ export default function Avancado({ subTab }: { subTab?: string }) {
             {/* PDF */}
             {(!subTab || subTab === 'pdf') && (
               <div id="pdf" className="scroll-mt-10">
-                <h4 className="font-black text-xl uppercase mb-3 flex items-center gap-2"><FileDown size={20}/> Impressão em PDF</h4>
+                <h4 className="font-black text-xl uppercase mb-3 flex items-center gap-2"><FileDown size={20}/> Impressão em PDF — Pro</h4>
                 <p className="text-base text-gray-700 leading-relaxed mb-6">
                   Precisa de um backup de papel para uma emergência ou quer entregar o roteiro para o técnico de som? Clique no botão de imprimir e um documento em PDF será gerado instantaneamente. Ele já sai formatado para otimizar espaço e reduzir o número de folhas. Você pode mandar o arquivo digitalmente ou enviar direto para a sua impressora.
                 </p>
@@ -62,9 +62,9 @@ export default function Avancado({ subTab }: { subTab?: string }) {
             {/* BUSCA WEB */}
             {(!subTab || subTab === 'busca') && (
               <div id="busca" className="scroll-mt-10">
-                <h4 className="font-black text-xl uppercase mb-3 flex items-center gap-2"><Search size={20}/> Busca na Web</h4>
+                <h4 className="font-black text-xl uppercase mb-3 flex items-center gap-2"><Search size={20}/> Busca na Web — Basic e Pro</h4>
                 <p className="text-base text-gray-700 leading-relaxed mb-6">
-                  É o nosso motor de busca dentro do CANTA.PRO. Você não precisa digitar letras gigantes na mão. Basta pesquisar pelo nome da música e do artista, e o app varre a internet atrás do arquivo. A maioria já vem com sincronização automática de tempo, ou você pode escolher a versão somente texto. É só clicar e a música vai direto para a sua biblioteca.
+                  Nos planos Basic e Pro, pesquise letras por título e artista. Os resultados dependem do catálogo da fonte online; algumas versões incluem tempos já marcados, outras têm apenas texto. A busca não importa cifras. Para criar ou editar os timecodes, use o editor exclusivo do Pro.
                 </p>
                 <div className="w-full bg-gray-100 border-4 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
                   <div className="bg-black px-4 py-2 border-b-4 border-black flex gap-2 items-center"><div className="w-3 h-3 rounded-full bg-red-500 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-yellow-400 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-green-500 border-2 border-black"></div></div>
@@ -79,20 +79,20 @@ export default function Avancado({ subTab }: { subTab?: string }) {
                 <h4 className="font-black text-xl uppercase mb-3 flex items-center gap-2"><WifiOff size={20}/> Modo Offline (Sincronização Pré-Show)</h4>
                 
                 <p className="text-base text-gray-700 leading-relaxed mb-4">
-                  A internet do barzinho caiu? Sem problemas. O CANTA.PRO te protege garantindo que o seu show não pare, mas é preciso entender como o sistema trabalha para não ser pego de surpresa.
+                  A leitura offline depende de conteúdo salvo previamente no aparelho que você vai usar. Prepare e teste esse acesso antes do show.
                 </p>
                 
                 <p className="text-base text-gray-700 leading-relaxed mb-4">
-                  Sempre que o seu dispositivo está conectado à internet e você acessa o CANTA.PRO, ele realiza um <strong className="text-black font-black">backup local automático</strong> de todas as suas músicas e repertórios na memória do aparelho.
+                  O plano Pro inclui a sincronização pré-show. Para conferir o conteúdo disponível, abra cada repertório no teleprompter enquanto estiver conectado.
                 </p>
 
                 <p className="text-base text-gray-700 leading-relaxed mb-6">
-                  <strong className="text-black font-black">A Regra de Ouro:</strong> Antes de partir para o evento, abra o aplicativo por alguns segundos enquanto ainda tem uma boa conexão (Wi-Fi ou 4G/5G). Isso força o sistema a verificar as informações e atualizar o seu banco de dados local.
+                  <strong className="text-black font-black">A Regra de Ouro:</strong> Antes de partir para o evento, abra os repertórios com internet e depois desligue a conexão para conferir a leitura no mesmo aparelho. Faça essa verificação novamente após mudar o roteiro.
                 </p>
 
                 <div className="bg-gray-100 p-6 border-l-8 border-yellow-400 rounded-r-xl mb-6 text-gray-700">
-                  <h4 className="font-black text-black uppercase tracking-widest text-sm mb-2">Atenção ao Limite de 7 Dias</h4>
-                  <p className="font-medium">Devido a limitações de segurança e gerenciamento de armazenamento dos sistemas modernos de PWA (especialmente no iOS), o seu celular ou tablet pode <strong className="text-black font-black">excluir automaticamente o cache offline após 7 dias</strong> sem uso. Portanto, sempre se certifique de abrir o aplicativo no dia do show para garantir e renovar esse armazenamento de segurança.</p>
+                  <h4 className="font-black text-black uppercase tracking-widest text-sm mb-2">Confira o Conteúdo Salvo</h4>
+                  <p className="font-medium">Dados locais podem deixar de estar disponíveis, por exemplo, após limpar os dados do navegador. Confira seus repertórios offline antes de cada apresentação.</p>
                 </div>
 
                 <p className="text-base text-gray-700 leading-relaxed mb-6">
@@ -109,10 +109,10 @@ export default function Avancado({ subTab }: { subTab?: string }) {
             {/* TIMECODE */}
             {(!subTab || subTab === 'timecode') && (
               <div id="timecode" className="scroll-mt-10">
-                <h4 className="font-black text-xl uppercase mb-3 flex items-center gap-2"><Tv size={20}/> Editor de Timecode (Sincronia Perfeita)</h4>
+                <h4 className="font-black text-xl uppercase mb-3 flex items-center gap-2"><Tv size={20}/> Editor de Timecode — Pro</h4>
                 <p className="text-base text-gray-700 leading-relaxed mb-6">
-                  Esse recurso é fantástico e te dá liberdade total! O Timecode permite que você fatie a sua letra e customize como cada bloco de texto aparece na tela. <br/><br/>
-                  Funciona assim: você cria os seus próprios blocos e marca o tempo exato de início e fim daquela estrofe, construindo a sequência no tempo real da música. O teleprompter vai rolar sozinho, seguindo o compasso que você marcou. <br/><br/>
+                  No Pro, o editor de timecode permite dividir a letra em blocos e definir os tempos de exibição. A rolagem automática comum já está disponível em todos os planos. <br/><br/>
+                  Funciona assim: você cria os seus próprios blocos e marca o tempo exato de início e fim daquela estrofe, construindo a sequência no tempo real da música. O teleprompter segue os tempos que você marcou, sem detectar a voz ou acompanhar o áudio ao vivo. <br/><br/>
                   Além disso, cada bloco permite que você adicione <strong className="text-black font-black">Notas de Palco</strong> (como "Entra a guitarra", "Refrão forte", etc). Essas notas aparecem destacadas em <strong className="text-black font-black">amarelo</strong> junto com a letra no Modo Performance, servindo como pequenos lembretes visuais para você não errar nenhum arranjo. A liberdade para montar a sua leitura é absoluta.
                 </p>
                 <div className="w-full bg-gray-100 border-4 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">

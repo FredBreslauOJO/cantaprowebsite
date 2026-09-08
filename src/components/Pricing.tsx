@@ -10,7 +10,7 @@ export default function Pricing() {
             Escolha seu Plano
           </h2>
           <p className="text-gray-500 font-black tracking-widest uppercase text-xs md:text-base">
-            Sem pegadinhas. Cancele quando quiser.
+            Comece no Free. Amplie sua biblioteca no Basic. Prepare os detalhes no Pro.
           </p>
         </div>
 
@@ -26,9 +26,9 @@ export default function Pricing() {
              <div className="w-full md:w-1/3">
                 <ul className="space-y-3 md:space-y-4 font-bold text-sm md:text-lg text-gray-800">
                   <li className="flex items-center gap-3"><span className="text-green-500 text-lg">✓</span> Máximo de 10 Letras</li>
-                  <li className="flex items-center gap-3"><span className="text-green-500 text-lg">✓</span> Máximo de 1 Repertório</li>
-                  <li className="flex items-center gap-3 text-gray-400"><span className="text-gray-400 text-lg">✗</span> Apenas Leitura em Convites</li>
-                  <li className="flex items-center gap-3 text-gray-400 line-through"><span className="text-gray-400 text-lg">✗</span> Ferramentas Avançadas (PRO)</li>
+                  <li className="flex items-center gap-3"><span className="text-green-500 text-lg">✓</span> 1 Repertório: Próprio ou por Convite</li>
+                  <li className="flex items-center gap-3"><span className="text-green-500 text-lg">✓</span> Leitura de Repertório por Convite</li>
+                  <li className="flex items-center gap-3"><span className="text-green-500 text-lg">✓</span> Teleprompter com Rolagem Automática</li>
                 </ul>
              </div>
              <div className="w-full md:w-1/3 flex md:justify-end mt-4 md:mt-0">
@@ -43,7 +43,7 @@ export default function Pricing() {
              <div className="w-full md:w-1/3 text-center md:text-left">
                <h3 className="text-xl md:text-2xl font-black uppercase tracking-wider mb-1 md:mb-2 text-gray-900">Basic</h3>
                <div className="text-5xl md:text-6xl font-black tracking-tight text-black">
-                 R$ 4.99<span className="text-base md:text-xl font-bold text-gray-700">/mês</span>
+                 R$ 4,99<span className="text-base md:text-xl font-bold text-gray-700">/mês</span>
                </div>
              </div>
              <div className="w-full md:w-1/3">
@@ -51,7 +51,8 @@ export default function Pricing() {
                   <li className="flex items-center gap-3"><span className="text-black text-lg">✓</span> Músicas e Letras Ilimitadas</li>
                   <li className="flex items-center gap-3"><span className="text-black text-lg">✓</span> Repertórios Ilimitados</li>
                   <li className="flex items-center gap-3"><span className="text-black text-lg">✓</span> Compartilhamento de Links</li>
-                  <li className="flex items-center gap-3"><span className="text-black text-lg">✓</span> Edição Colab na Banda</li>
+                  <li className="flex items-center gap-3"><span className="text-black text-lg">✓</span> Busca e Importação de Letras</li>
+                  <li className="flex items-center gap-3"><span className="text-black text-lg">✓</span> Edição com Participantes Basic e Pro</li>
                 </ul>
              </div>
              <div className="w-full md:w-1/3 flex md:justify-end mt-4 md:mt-0">
@@ -64,18 +65,18 @@ export default function Pricing() {
           {/* PLANO PRO */}
           <div className="md:sticky top-40 z-30 w-full bg-black text-white border-4 border-black rounded-[2.5rem] md:rounded-[3rem] p-6 md:p-12 lg:p-16 shadow-[0px_-20px_50px_rgba(255,204,0,0.2)] flex flex-col md:flex-row gap-6 md:gap-8 justify-between items-center transition-all duration-500 relative mt-4 md:mt-0">
              <div className="absolute -top-4 md:-top-5 left-1/2 -translate-x-1/2 bg-yellow-400 text-black text-[10px] md:text-xs font-black uppercase tracking-widest py-1.5 md:py-2 px-4 md:px-6 border-4 border-black rounded-full shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] whitespace-nowrap z-20">
-              Mais Escolhido
+              Tudo do Basic + Recursos Pro
              </div>
              <div className="w-full md:w-1/3 text-center md:text-left pt-4 md:pt-0">
                <h3 className="text-xl md:text-2xl font-black uppercase tracking-wider mb-1 md:mb-2 text-yellow-400">Pro</h3>
                <div className="text-5xl md:text-6xl font-black tracking-tight text-white">
-                 R$ 7.99<span className="text-base md:text-xl font-bold text-gray-400">/mês</span>
+                 R$ 7,99<span className="text-base md:text-xl font-bold text-gray-400">/mês</span>
                </div>
              </div>
              <div className="w-full md:w-1/3">
                 <ul className="space-y-3 md:space-y-4 font-bold text-sm md:text-lg text-gray-200">
                   <li className="flex items-center gap-3"><span className="text-yellow-400 text-lg">✓</span> Sincronização Pré-Show (Offline)</li>
-                  <li className="flex items-center gap-3"><span className="text-yellow-400 text-lg">✓</span> Busca na Web & Timecode</li>
+                  <li className="flex items-center gap-3"><span className="text-yellow-400 text-lg">✓</span> Editor de Timecode e Notas de Palco</li>
                   <li className="flex items-center gap-3"><span className="text-yellow-400 text-lg">✓</span> Separadores de Setlist</li>
                   <li className="flex items-center gap-3"><span className="text-yellow-400 text-lg">✓</span> Geração de PDFs (Impressão)</li>
                 </ul>
@@ -91,6 +92,7 @@ export default function Pricing() {
         {/* TABELA DE COMPARAÇÃO */}
         <div className="mt-8 md:mt-16">
           <FeatureMatrix />
+          <p className="text-sm text-gray-700 font-medium max-w-4xl mx-auto">A importação depende das letras disponíveis na fonte online e não inclui busca de cifras. Cada aparelho controla sua própria rolagem. Para leitura offline, abra cada repertório conectado e confira o acesso sem internet antes do show.</p>
         </div>
 
       </div>

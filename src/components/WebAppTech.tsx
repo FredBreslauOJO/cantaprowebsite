@@ -73,10 +73,10 @@ export default function WebAppTech() {
               <CloudLightning size={28} className="md:w-8 md:h-8" />
             </div>
             <h3 className="text-xl md:text-2xl font-black uppercase tracking-tight mb-3 text-black">
-              Zero Espaço Ocupado
+              Acesso pelo Navegador
             </h3>
             <p className="text-sm md:text-base font-bold text-gray-600 leading-relaxed">
-              Chega de apagar fotos para instalar app de música. O CANTA.PRO roda na nuvem e se instala na sua tela inicial em 1 segundo, pesando absolutamente <strong>zero megabytes</strong> no armazenamento do seu celular.
+              Abra o CANTA.PRO pelo navegador ou adicione à tela inicial. O app e os dados salvos para leitura offline ocupam espaço no aparelho.
             </p>
           </div>
 
@@ -89,7 +89,7 @@ export default function WebAppTech() {
               Adeus, Atualizações Manuais
             </h3>
             <p className="text-sm md:text-base font-bold text-gray-600 leading-relaxed">
-              Nunca mais vá até a loja de aplicativos baixar uma versão nova. A nossa tecnologia atualiza o software silenciosamente em segundo plano. Abriu o app? Você já está na versão mais recente.
+              As atualizações chegam pela web. Acesse com internet e recarregue o app quando houver uma nova versão disponível.
             </p>
           </div>
 
@@ -102,7 +102,7 @@ export default function WebAppTech() {
               Multi-Plataforma Absoluto
             </h3>
             <p className="text-sm md:text-base font-bold text-gray-600 leading-relaxed">
-              Crie a conta no Windows do escritório, edite o repertório no iPad no trânsito, e suba no palco para tocar lendo a tela do seu celular Android. Tudo 100% integrado e sincronizado.
+              Crie a conta no Windows do escritório, edite o repertório no iPad no trânsito, e suba no palco para tocar lendo a tela do seu celular Android. Acesse sua conta com internet para carregar as alterações salvas.
             </p>
           </div>
 
@@ -112,10 +112,10 @@ export default function WebAppTech() {
               <WifiOff size={28} className="md:w-8 md:h-8" />
             </div>
             <h3 className="text-xl md:text-2xl font-black uppercase tracking-tight mb-3 text-black">
-              100% Offline no Palco
+              Prepare a Leitura Offline
             </h3>
             <p className="text-sm md:text-base font-bold text-gray-600 leading-relaxed">
-              A mágica do Web App moderno: conectou uma vez, os dados ficam no cache do seu aparelho. O sinal de celular no barzinho caiu? Sem desespero. Você acessa seus roteiros e letras perfeitamente sem internet.
+              O Pro inclui sincronização pré-show. A leitura sem internet depende dos dados salvos no aparelho: abra cada repertório conectado e teste o acesso offline antes de sair. Busca, edição e compartilhamento precisam de conexão.
             </p>
           </div>
 
