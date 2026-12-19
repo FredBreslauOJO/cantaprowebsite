@@ -1,4 +1,5 @@
 "use client";
+import Guide from "../Guide";
 import {useCopy} from "@/components/Locale";
 import { Download } from "lucide-react";
 
@@ -28,10 +29,7 @@ export default function Instalacao({ subTab }: { subTab?: string }) {
                 <li>{t("Toque no botão central de", "Tap", "Toca")} <strong className="text-black font-black">{t("Compartilhar", "Share", "Compartir")}</strong> {t("(o quadrado com uma seta para cima, na base da tela).", "(the square with an up arrow).", "(el cuadrado con flecha hacia arriba).")}</li>
                 <li>{t("Role o menu e selecione", "Scroll down and choose", "Desplázate y elige")} <strong className="text-black font-black">{t("Adicionar à Tela de Início", "Add to Home Screen", "Añadir a pantalla de inicio")}</strong> {t("(Add to Home Screen).", "(Add to Home Screen).", "(Add to Home Screen).")}</li>
               </ul>
-              <div className="w-full bg-gray-100 border-4 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
-                <div className="bg-black px-4 py-2 border-b-4 border-black flex gap-2"><div className="w-3 h-3 rounded-full bg-red-500 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-yellow-400 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-green-500 border-2 border-black"></div></div>
-                <img src="/screenshots/12.jpg" alt={t("Instalando no iOS", "Install on iOS", "Instalar en iOS")} className="w-full h-auto object-cover min-h-[200px] bg-zinc-200" />
-              </div>
+            <Guide scene={12} />
             </div>
           )}
 
@@ -43,10 +41,7 @@ export default function Instalacao({ subTab }: { subTab?: string }) {
                 <li>{t("Toque no", "Tap the", "Toca el")} <strong className="text-black font-black">{t("Menu principal", "main menu", "menú principal")}</strong> {t("(três pontinhos no canto superior direito).", "(three dots at the top right).", "(tres puntos arriba a la derecha).")}</li>
                 <li>{t("Selecione", "Choose", "Selecciona")} <strong className="text-black font-black">{t("Adicionar à tela inicial", "Add to Home screen", "Añadir a pantalla de inicio")}</strong> {t("ou", "or", "o")} <strong className="text-black font-black">{t("Instalar aplicativo", "Install app", "Instalar aplicación")}</strong>.</li>
               </ul>
-              <div className="w-full bg-gray-100 border-4 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
-                <div className="bg-black px-4 py-2 border-b-4 border-black flex gap-2"><div className="w-3 h-3 rounded-full bg-red-500 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-yellow-400 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-green-500 border-2 border-black"></div></div>
-                <img src="/screenshots/13.jpg" alt={t("Instalando no Android", "Install on Android", "Instalar en Android")} className="w-full h-auto object-cover min-h-[200px] bg-zinc-200" />
-              </div>
+            <Guide scene={13} />
             </div>
           )}
 
@@ -58,10 +53,7 @@ export default function Instalacao({ subTab }: { subTab?: string }) {
                 <li>{t("Abra o site no navegador e faça seu login.", "Open the site and sign in.", "Abre el sitio e inicia sesión.")}</li>
                 <li>{t("Clique no Menu (três pontinhos) &gt;", "Open the menu (three dots) >", "Abre el menú (tres puntos) >")} <strong className="text-black font-black">{t("Transmitir, salvar e compartilhar", "Cast, save and share", "Enviar, guardar y compartir")}</strong> {t("&gt;", ">", ">")} <strong className="text-black font-black">{t("Instalar Canta Pro...", "Install Canta Pro…", "Instalar Canta Pro…")}</strong></li>
               </ul>
-              <div className="w-full bg-gray-100 border-4 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
-                <div className="bg-black px-4 py-2 border-b-4 border-black flex gap-2"><div className="w-3 h-3 rounded-full bg-red-500 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-yellow-400 border-2 border-black"></div><div className="w-3 h-3 rounded-full bg-green-500 border-2 border-black"></div></div>
-                <img src="/screenshots/11.jpg" alt={t("Instalando no Chrome", "Install on Chrome", "Instalar en Chrome")} className="w-full h-auto object-cover min-h-[200px] bg-zinc-200" />
-              </div>
+            <Guide scene={11} />
             </div>
           )}
         </div>

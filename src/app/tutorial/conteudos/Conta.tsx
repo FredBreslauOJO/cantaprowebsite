@@ -1,4 +1,5 @@
 "use client";
+import Guide from "../Guide";
 import {useCopy} from "@/components/Locale";
 import { UserPlus, Mail, Smartphone } from "lucide-react";
 
@@ -44,14 +45,7 @@ export default function Conta() {
         </div>
 
         {/* SCREENSHOT 1 */}
-        <div className="mt-12 w-full bg-gray-100 border-4 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
-          <div className="bg-black px-4 py-2 border-b-4 border-black flex gap-2 items-center">
-            <div className="w-3 h-3 rounded-full bg-red-500 border-2 border-black"></div>
-            <div className="w-3 h-3 rounded-full bg-yellow-400 border-2 border-black"></div>
-            <div className="w-3 h-3 rounded-full bg-green-500 border-2 border-black"></div>
-          </div>
-          <img src="/screenshots/1.jpg" alt={t("Tela de Login do CANTA.PRO", "CANTA.PRO login", "Acceso a CANTA.PRO")} className="w-full h-auto object-cover min-h-[200px] bg-zinc-200" />
-        </div>
+            <Guide scene={1} />
       </section>
     </div>
   );

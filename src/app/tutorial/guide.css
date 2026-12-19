@@ -1,0 +1,22 @@
+.guide{container-type:inline-size;margin:24px 0;color:#101010;text-align:left;line-height:1.25}
+.guide ol{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0;list-style:none;border:3px solid;border-radius:16px;overflow:hidden}
+.guide li{position:relative;min-width:0;padding:24px clamp(16px,5cqw,54px) 32px;background-color:#ffce14;background-image:radial-gradient(#0002 1px,transparent 1px);background-size:10px 10px}
+.guide li+li{background-color:#eeeaff;border-left:3px solid}
+.g-title,.g-row,.g-bar,.g-stage div{display:flex;align-items:center;gap:9px}
+.g-title{font-size:clamp(15px,2.35cqw,21px);font-weight:900;letter-spacing:-.03em;min-height:2.6em;margin-bottom:12px}
+.g-title span,.g-next{background:black;color:white;border-radius:50%;padding:7px;font:bold 14px monospace}
+.g-next{position:absolute;top:54%;right:-18px;z-index:1}
+.g-panel{background:white;border:3px solid;border-radius:12px;box-shadow:5px 6px black;font-weight:700;font-size:clamp(14px,2cqw,17px);max-width:385px;margin:auto}
+.g-bar{background:black;color:white;font:900 11px sans-serif;letter-spacing:.09em;padding:8px;border-radius:8px 8px 0 0;gap:4px}
+.g-bar i{background:#ffce14;border-radius:50%;width:6px;height:6px}.g-bar i:last-child{margin-right:6px}
+.g-body{padding:14px;min-height:158px;display:flex;flex-direction:column;justify-content:center;gap:9px}
+.g-body p{margin:0;font-weight:700;line-height:1.45}
+.g-row,.g-sheet,.g-chat{position:relative;border:2px solid;padding:9px;border-radius:7px;background:#faf9f2;overflow-wrap:anywhere}
+.g-row svg{flex:none}.g-action{background:#ffce14;box-shadow:2px 2px black;padding-right:20px}
+.g-pointer{position:absolute;right:-7px;bottom:-12px;filter:drop-shadow(2px 2px black)}
+.g-chat{background:#a1efbd;margin-left:8%;border-bottom-right-radius:0}.g-chat svg,.g-sheet svg{position:absolute;bottom:8px;right:5px}
+.g-sheet{transform:rotate(-3deg);line-height:1.65;box-shadow:3px 3px #111}.g-sheet hr{border-color:black}
+.g-stage{background:#111;border-radius:8px;color:white;padding:12px;display:grid;gap:5px;font-size:1.12em}
+.g-stage small,.g-stage em{font:700 14px monospace;color:#ffce14}.g-stage div span{flex:1;height:4px;background:linear-gradient(90deg,#ffce14 40%,#666 40%)}
+@container(max-width:610px){.guide ol{grid-template-columns:1fr}.guide li+li{border-left:0;border-top:3px solid}.guide li{padding:20px 7% 26px}.g-next{right:calc(50% - 17px);top:auto;bottom:-18px;transform:rotate(90deg)}.g-title{min-height:0}.g-body{min-height:128px}}
+
