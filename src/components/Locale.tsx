@@ -15,7 +15,7 @@ export function Locale({children}:{children:React.ReactNode}){
    let l=new URLSearchParams(location.search).get("lang");
    try{l ||= localStorage.getItem("canta-lang")}catch{}
    l ||= navigator.language.slice(0,2);
-   change(l==="en"||l==="es"?l:"pt")
+   change(l==="pt"||l==="es"?l:"en")
  },[]);
  return <Context.Provider value={{lang,change}}>{children}</Context.Provider>
 }
