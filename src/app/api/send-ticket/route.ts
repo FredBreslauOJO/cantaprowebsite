@@ -1,11 +1,11 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
-// Inicializa o Resend com a chave que você colocou no .env.local
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(request: Request) {
   try {
+    if (!process.env.RESEND_API_KEY) return NextResponse.json({error:'Email unavailable'},{status:503});
+    const resend = new Resend(process.env.RESEND_API_KEY);
     const { nome, email, assunto, mensagem } = await request.json();
 
     const { data, error } = await resend.emails.send({
