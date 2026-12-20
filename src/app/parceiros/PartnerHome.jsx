@@ -11,6 +11,7 @@ export default function PartnerHome({partner,data,refresh}){
  const code=partner.code.toUpperCase()
  const link='https://app.canta.pro/?ref='+code
  const pitch='Quer organizar suas letras e repertórios? Conheça o CantaPro. Você pode testar de graça e, se assinar o Pro pela minha indicação, recebo comissão. Meu código é '+code+'. '+link
+ const script='CantaPro | Guia de divulgação\n\nSeu link: '+link+'\nCódigo: '+code+'\n\nLegenda\n'+pitch+'\n\nVídeo de 20 segundos\n0–5 s: identifique a publicidade e mostre o celular no suporte.\n5–15 s: abra o repertório e demonstre a rolagem de uma letra autorizada.\n15–20 s: convide a testar grátis pelo link e explique que você recebe comissão em assinaturas pagas.\n\nPara corais: mostre como ensaiar uma sequência de músicas.\nPara bandas: mostre o repertório em ordem de palco.\nPara voz e violão: demonstre como acompanhar a letra sem virar páginas.\n\nNão prometa descontos. Use apenas material próprio ou autorizado.\nKit: '+kit+'\nSuporte: app@canta.pro'
  const active=list.filter(m=>m.status==='Ativa').length
  const converted=list.filter(m=>m.months).length
  const forecast=list.reduce((acc,m)=>acc+m.estimate,0)
@@ -60,6 +61,7 @@ export default function PartnerHome({partner,data,refresh}){
  <p>5–15 s · Abra seu repertório, selecione a música e mostre a rolagem. Use uma letra própria ou autorizada.</p>
  <p>15–20 s · “Teste o CantaPro grátis pelo meu link. Se você assinar, recebo comissão.” Mostre {code} na tela.</p>
  {button('Publicidade · Experimente o CantaPro no próximo ensaio. Meu código é '+code+'. Se você assinar por ele, recebo comissão. '+link,'Copiar legenda')}</details>
+ <a download={'CantaPro-'+code+'.txt'} href={'data:text/plain;charset=utf-8,'+encodeURIComponent(script)}><Download size={17}/>Baixar roteiro e legenda com meu código</a>
  <a href={kit} target="_blank" rel="noopener noreferrer"><Download size={17}/>Abrir kit de mídia no Drive ↗</a>
  <p>Textos, logos e vídeos serão adicionados à pasta. Selecione os materiais no Drive e escolha Fazer download.</p>
  <a href="mailto:app@canta.pro?subject=Parcerias%20CantaPro"><Mail size={17}/>Atendimento · app@canta.pro</a>

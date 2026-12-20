@@ -33,7 +33,7 @@ export default function Portal(){
   const totp=account.factors?.find(f=>f.factor_type==='totp'&&f.status==='verified')
   if(!totp){setFactor(null);move('enroll');return}
   if(checked(await c.auth.mfa.getAuthenticatorAssuranceLevel()).currentLevel==='aal2'){
-   move(sessionStorage.cpReset?'reset':'panel');return
+   setFactor(null);move(sessionStorage.cpReset?'reset':'panel');return
   }
   setFactor(totp);move('verify')
  }
@@ -116,13 +116,13 @@ export default function Portal(){
  </div>
  <section className="cp-card">
  {step==='start'&&<p role="status">Abrindo portal…</p>}
- {step==='offline'&&<><p>Conexão indisponível ou link expirado.</p><button className="action" onClick={()=>location.assign('/parceiros')}>Voltar ao login</button></>}
- {step==='sent'&&<><h2>Confira o e-mail</h2><p>Se o endereço estiver elegível, você receberá um link. Confira também o spam. Já usa o app? Entre com a mesma senha.</p><button className="action" onClick={()=>move('login')}>Voltar ao login</button></>}
+ {step==='offline'&&<><p>Conexão indisponível ou link expirado.</p><button className="cp-action" onClick={()=>location.assign('/parceiros')}>Voltar ao login</button></>}
+ {step==='sent'&&<><h2>Confira o e-mail</h2><p>Se o endereço estiver elegível, você receberá um link. Confira também o spam. Já usa o app? Entre com a mesma senha.</p><button className="cp-action" onClick={()=>move('login')}>Voltar ao login</button></>}
  {label&&<form key={step} onSubmit={submit}><fieldset disabled={busy}>
  {auth&&<div className="cp-tabs">{['login','register'].map(k=><button type="button" key={k} aria-pressed={step===k} onClick={()=>move(k)}>{k==='login'?'Entrar':'Criar conta'}</button>)}</div>}
  <h2>{{login:'Acesse seu painel',register:'Comece por aqui',forgot:'Recuperar senha',reset:'Defina uma nova senha',enroll:'Proteja sua conta',verify:'Confirme sua identidade'}[step]}</h2>
  {auth&&step!=='forgot'&&<p>Se já usa o CantaPro, entre com o mesmo e-mail e senha do app.</p>}
- {step==='register'&&<label>Seu código sugerido<input name="alias" value={alias} required pattern="[a-zA-Z][a-zA-Z0-9]{3,19}" maxLength={20} onChange={e=>choose(e.target.value)} /><small>Personalize agora ou depois. Exemplo: MHMetal. A reserva ocorre ao enviar os dados da parceria.</small></label>}
+ {step==='register'&&<label>Seu código sugerido<input name="alias" value={alias} required pattern="[a-zA-Z][a-zA-Z0-9]{3,19}" maxLength={20} onChange={e=>choose(e.target.value)} /><small>Use de 4 a 20 letras ou números, começando com uma letra. Exemplo: MHMetal. A reserva ocorre ao enviar os dados da parceria.</small></label>}
  {auth&&<label>E-mail<input type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)}/></label>}
  {['login','register','reset'].includes(step)&&<label>Senha<input name="password" type="password" autoComplete={step==='login'?'current-password':'new-password'} required minLength={step==='login'?1:10}/>{step!=='login'&&<small>Use pelo menos 10 caracteres.</small>}</label>}
  {step==='login'&&<button type="button" onClick={()=>move('forgot')}>Esqueci minha senha</button>}
@@ -131,7 +131,7 @@ export default function Portal(){
  <img className="mx-auto" width="196" height="196" alt="QR para configurar o autenticador" src={factor.totp.qr_code}/>
  <details><summary>Estou no celular</summary><p>Adicione uma chave manual no autenticador. Não compartilhe este segredo.</p><code className="break-all">{factor.totp.secret}</code></details></>:<p>Digite o código do seu aplicativo autenticador.</p>}
  <label>Código de segurança<input name="otp" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required/></label></>}
- <button className="action" type="submit">{busy?'Aguarde…':label}<ArrowUpRight size={18}/></button>
+ <button className="cp-action" type="submit">{busy?'Aguarde…':label}<ArrowUpRight size={18}/></button>
  <small className="flex gap-2"><ShieldCheck size={18}/> Acesso com autenticação em duas etapas</small>
  </fieldset></form>}
  <Help/></section></div>}
