@@ -11,6 +11,7 @@ export default function Header(){
  <a href="/#features">{t("Como funciona","How it works","Cómo funciona")}</a>
  <a href="/#pricing">{t("Planos","Plans","Planes")}</a>
  <a href="/tutorial">Tutorial</a><a href="/#faq">FAQ</a>
+ <a href="/parceiros">{t("Parceiros","Partners","Socios")}</a>
  <a href="/contato">{t("Contato","Contact","Contacto")}</a>
  </nav>
  <Languages/><a className="go" href={app}>{t("Abrir app","Open app","Abrir app")} <ArrowUpRight size={18}/></a>

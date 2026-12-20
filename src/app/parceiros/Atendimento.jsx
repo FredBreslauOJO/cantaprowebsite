@@ -1,0 +1,1 @@
+export default function Help(){return <a href="mailto:app@canta.pro?subject=Parcerias">Precisa de ajuda? app@canta.pro</a>}
